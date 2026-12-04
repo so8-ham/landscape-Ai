@@ -29,10 +29,17 @@ app.set("trust proxy", 1);
 // ─── Security & HTTP Middleware ───────────────────────────────────────────────
 app.use(helmet());
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const defaultOrigins = [
+  "http://localhost:5173",
+  "https://landscape-ai-omega.vercel.app",
+];
+
+const envOrigins = (process.env.CLIENT_URL || "")
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
+
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
 
 app.use(
   cors({

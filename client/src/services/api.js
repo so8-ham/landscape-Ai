@@ -1,7 +1,10 @@
 import axios from "axios";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD
+    ? "https://landscape-ai-2.onrender.com/api"
+    : "http://localhost:5000/api");
 
 export const TOKEN_STORAGE_KEY = "pg_auth_token";
 
