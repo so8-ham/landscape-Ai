@@ -23,6 +23,9 @@ const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 const NODE_ENV = process.env.NODE_ENV || "development";
 
+// Trust first reverse proxy (required for accurate IP rate-limiting on Render/Railway)
+app.set("trust proxy", 1);
+
 // ─── Security & HTTP Middleware ───────────────────────────────────────────────
 app.use(helmet());
 
