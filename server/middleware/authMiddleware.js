@@ -45,6 +45,12 @@ export const protect = asyncHandler(async (req, res, next) => {
     );
   }
 
+  // Ensure existing INDIVIDUAL accounts automatically have Main Admin (ADMIN) role even on page refresh
+  if (user.accountType === "INDIVIDUAL" && user.role === "USER") {
+    user.role = "ADMIN";
+    await user.save();
+  }
+
   req.user = user;
   return next();
 });
