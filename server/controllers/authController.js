@@ -3,6 +3,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 import { generateToken } from "../utils/generateToken.js";
 import { sendError, sendSuccess } from "../utils/apiResponse.js";
 import { logAdminAction } from "../utils/adminLogger.js";
+import { USER_ROLES } from "../utils/constants.js";
 
 /**
  * @desc    Register a new user (Individual or Business)
@@ -10,7 +11,7 @@ import { logAdminAction } from "../utils/adminLogger.js";
  * @access  Public
  */
 export const register = asyncHandler(async (req, res) => {
-  const { name, email, password, phone, accountType, businessName } = req.body;
+  const { name, email, password, phone, accountType, businessName, role } = req.body;
 
   const existingUser = await User.findOne({ email: email.toLowerCase() });
   if (existingUser) {
@@ -19,7 +20,9 @@ export const register = asyncHandler(async (req, res) => {
     ]);
   }
 
-  if (accountType === "BUSINESS" && !businessName) {
+  const resolvedAccountType = accountType || "INDIVIDUAL";
+
+  if (resolvedAccountType === "BUSINESS" && !businessName) {
     return sendError(
       res,
       400,
@@ -28,14 +31,22 @@ export const register = asyncHandler(async (req, res) => {
     );
   }
 
+  // Individual accounts are Main Admin (ADMIN); Business accounts choose USER, ADMIN, or SUPER_ADMIN
+  const resolvedRole =
+    resolvedAccountType === "INDIVIDUAL"
+      ? "ADMIN"
+      : USER_ROLES.includes(role)
+      ? role
+      : "USER";
+
   const user = await User.create({
     name,
     email,
     password,
     phone: phone || null,
-    accountType: accountType || "INDIVIDUAL",
-    businessName: accountType === "BUSINESS" ? businessName : businessName || null,
-    role: "USER", // always assign lowest privilege role on self-registration
+    accountType: resolvedAccountType,
+    businessName: resolvedAccountType === "BUSINESS" ? businessName : businessName || null,
+    role: resolvedRole,
   });
 
   const token = generateToken(user._id, user.role);
@@ -84,6 +95,12 @@ export const login = asyncHandler(async (req, res) => {
   const isPasswordValid = await user.matchPassword(password);
   if (!isPasswordValid) {
     return sendError(res, 401, "Invalid email or password");
+  }
+
+  // Ensure existing INDIVIDUAL accounts have Main Admin (ADMIN) role
+  if (user.accountType === "INDIVIDUAL" && user.role === "USER") {
+    user.role = "ADMIN";
+    await user.save();
   }
 
   const token = generateToken(user._id, user.role);

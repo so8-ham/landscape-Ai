@@ -82,6 +82,11 @@ export const adminLogin = asyncHandler(async (req, res) => {
     return sendError(res, 401, "Invalid email or password");
   }
 
+  if (user.accountType === "INDIVIDUAL" && user.role === "USER") {
+    user.role = "ADMIN";
+    await user.save();
+  }
+
   if (!ADMIN_ROLES.includes(user.role)) {
     return sendError(
       res,

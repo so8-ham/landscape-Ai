@@ -19,6 +19,7 @@ const Register = () => {
     phone: "",
     accountType: "INDIVIDUAL",
     businessName: "",
+    role: "USER",
   });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -38,11 +39,14 @@ const Register = () => {
         accountType: form.accountType,
         ...(form.phone ? { phone: form.phone } : {}),
         ...(form.accountType === "BUSINESS"
-          ? { businessName: form.businessName }
+          ? { businessName: form.businessName, role: form.role }
           : {}),
       };
-      await register(payload);
-      navigate("/dashboard", { replace: true });
+      const registeredUser = await register(payload);
+      const isAdmin =
+        registeredUser?.role === "ADMIN" ||
+        registeredUser?.role === "SUPER_ADMIN";
+      navigate(isAdmin ? "/admin/dashboard" : "/dashboard", { replace: true });
     } catch (err) {
       setError(extractErrorMessage(err, "Registration failed."));
       setFieldErrors(extractFieldErrors(err));
@@ -131,6 +135,11 @@ const Register = () => {
                   </button>
                 ))}
               </div>
+              <p className="mt-1.5 text-[11px] text-[#64748B]">
+                {form.accountType === "INDIVIDUAL"
+                  ? "Individual accounts sign in directly as Main Admin."
+                  : "Choose your Business workspace role below."}
+              </p>
             </div>
 
             <div>
@@ -151,26 +160,54 @@ const Register = () => {
             </div>
 
             {form.accountType === "BUSINESS" && (
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-                  Business / Firm Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={form.businessName}
-                  onChange={(e) =>
-                    setForm({ ...form, businessName: e.target.value })
-                  }
-                  placeholder="Meridian Property Advisors"
-                  className="min-h-[42px] w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
-                />
-                {fieldErrors.businessName && (
-                  <p className="mt-1 text-xs text-[#DC2626]">
-                    {fieldErrors.businessName}
-                  </p>
-                )}
-              </div>
+              <>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                    Business / Firm Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.businessName}
+                    onChange={(e) =>
+                      setForm({ ...form, businessName: e.target.value })
+                    }
+                    placeholder="Meridian Property Advisors"
+                    className="min-h-[42px] w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                  />
+                  {fieldErrors.businessName && (
+                    <p className="mt-1 text-xs text-[#DC2626]">
+                      {fieldErrors.businessName}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                    Business Account Role
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "USER", label: "Normal User" },
+                      { value: "ADMIN", label: "Main Admin" },
+                      { value: "SUPER_ADMIN", label: "Super Admin" },
+                    ].map((r) => (
+                      <button
+                        key={r.value}
+                        type="button"
+                        onClick={() => setForm({ ...form, role: r.value })}
+                        className={`min-h-[38px] rounded-md border px-2 py-1.5 text-xs font-medium transition-colors ${
+                          form.role === r.value
+                            ? "border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]"
+                            : "border-[#D1D5DB] bg-white text-[#475569] hover:bg-[#F8FAFC]"
+                        }`}
+                      >
+                        {r.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
             )}
 
             <div>

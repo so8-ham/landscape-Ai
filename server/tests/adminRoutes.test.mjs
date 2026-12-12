@@ -53,10 +53,17 @@ const run = async () => {
   try {
     await waitForServerReady();
 
-    // 1. Register normal user & attempt admin login -> 403
+    // 1. Register normal business USER & attempt admin login -> 403
     const regUser = await apiCall("/api/auth/register", {
       method: "POST",
-      body: { name: "Normal User", email: userEmail, password: "Password123" },
+      body: {
+        name: "Normal User",
+        email: userEmail,
+        password: "Password123",
+        accountType: "BUSINESS",
+        businessName: "Normal Corp",
+        role: "USER",
+      },
     });
     assert.equal(regUser.status, 201);
     userId = regUser.json.data.user._id;

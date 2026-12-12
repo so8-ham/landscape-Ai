@@ -48,6 +48,10 @@ export const registerValidator = [
     .trim()
     .isLength({ max: 150 })
     .withMessage("Business name cannot exceed 150 characters"),
+  body("role")
+    .optional()
+    .isIn(USER_ROLES)
+    .withMessage(`role must be one of: ${USER_ROLES.join(", ")}`),
 ];
 
 export const loginValidator = [
@@ -81,6 +85,10 @@ export const updateProfileValidator = [
     .trim()
     .isLength({ max: 150 })
     .withMessage("Business name cannot exceed 150 characters"),
+  body("role")
+    .optional()
+    .isIn(USER_ROLES)
+    .withMessage(`role must be one of: ${USER_ROLES.join(", ")}`),
 ];
 
 export const changePasswordValidator = [
