@@ -2,6 +2,7 @@ import User from "../models/User.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { generateToken } from "../utils/generateToken.js";
 import { sendError, sendSuccess } from "../utils/apiResponse.js";
+import { logAdminAction } from "../utils/adminLogger.js";
 
 /**
  * @desc    Register a new user (Individual or Business)
@@ -39,6 +40,17 @@ export const register = asyncHandler(async (req, res) => {
 
   const token = generateToken(user._id, user.role);
 
+  await logAdminAction({
+    adminId: user._id,
+    actionType: "USER_REGISTER",
+    targetType: "USER",
+    targetId: user._id,
+    outcome: "SUCCESS",
+    reason: `New ${user.accountType} user registered`,
+    metadata: { email: user.email, accountType: user.accountType },
+    req,
+  });
+
   return sendSuccess(res, 201, "User registered successfully", {
     user: user.toSafeObject(),
     token,
@@ -75,6 +87,17 @@ export const login = asyncHandler(async (req, res) => {
   }
 
   const token = generateToken(user._id, user.role);
+
+  await logAdminAction({
+    adminId: user._id,
+    actionType: "USER_LOGIN",
+    targetType: "USER",
+    targetId: user._id,
+    outcome: "SUCCESS",
+    reason: "User signed in",
+    metadata: { email: user.email, role: user.role },
+    req,
+  });
 
   return sendSuccess(res, 200, "Login successful", {
     user: user.toSafeObject(),

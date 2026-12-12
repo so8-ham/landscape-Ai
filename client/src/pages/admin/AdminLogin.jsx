@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
-import { adminLoginApi } from "../../services/adminService.js";
-import { TOKEN_STORAGE_KEY } from "../../services/api.js";
 import useAuth from "../../hooks/useAuth.js";
 import { extractErrorMessage } from "../../utils/formatDate.js";
 import { InlineSpinner } from "../../components/common/Loader.jsx";
 
 const AdminLogin = () => {
-  const { refreshUser } = useAuth();
+  const { adminLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || "/admin/dashboard";
@@ -23,9 +21,7 @@ const AdminLogin = () => {
     setLoading(true);
     setError("");
     try {
-      const data = await adminLoginApi(form);
-      localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
-      await refreshUser();
+      await adminLogin(form);
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(extractErrorMessage(err, "Administrator login failed."));

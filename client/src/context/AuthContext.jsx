@@ -7,6 +7,7 @@ import {
   registerUser,
   updateUserProfile,
 } from "../services/authService.js";
+import { adminLoginApi } from "../services/adminService.js";
 
 export const AuthContext = createContext(null);
 
@@ -60,6 +61,13 @@ export const AuthProvider = ({ children }) => {
     return loggedInUser;
   };
 
+  const adminLogin = async (credentials) => {
+    const { user: loggedInAdmin, token } = await adminLoginApi(credentials);
+    localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    setUser(loggedInAdmin);
+    return loggedInAdmin;
+  };
+
   const register = async (payload) => {
     const { user: registeredUser, token } = await registerUser(payload);
     localStorage.setItem(TOKEN_STORAGE_KEY, token);
@@ -90,6 +98,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         isAuthenticated: Boolean(user),
         login,
+        adminLogin,
         register,
         logout,
         refreshUser,

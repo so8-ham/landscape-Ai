@@ -5,6 +5,8 @@ export const USER_ROLES = ["USER", "ADMIN", "SUPER_ADMIN"];
 export const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN"];
 
 export const ADMIN_ACTION_TYPES = [
+  "USER_REGISTER",
+  "USER_LOGIN",
   "ADMIN_LOGIN",
   "ADMIN_LOGOUT",
   "USER_STATUS_CHANGED",

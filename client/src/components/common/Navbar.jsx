@@ -134,7 +134,17 @@ const Navbar = ({ onOpenSidebar }) => {
           </h1>
         </div>
 
-        <div className="relative" ref={menuRef}>
+        <div className="flex items-center gap-3">
+          {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
+            <Link
+              to="/admin/dashboard"
+              className="hidden items-center gap-1.5 rounded-md border border-[#0F766E] bg-[#F0FDFA] px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#CCFBF1] sm:inline-flex"
+            >
+              <ShieldCheck size={14} strokeWidth={1.6} />
+              <span>Admin Console</span>
+            </Link>
+          )}
+          <div className="relative" ref={menuRef}>
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -196,6 +206,7 @@ const Navbar = ({ onOpenSidebar }) => {
               </button>
             </div>
           )}
+          </div>
         </div>
       </header>
 

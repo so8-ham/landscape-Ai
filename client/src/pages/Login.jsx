@@ -26,8 +26,14 @@ const Login = () => {
     setError("");
     setFieldErrors({});
     try {
-      await login(form);
-      navigate(redirectTo, { replace: true });
+      const loggedInUser = await login(form);
+      const isAdmin =
+        loggedInUser?.role === "ADMIN" ||
+        loggedInUser?.role === "SUPER_ADMIN";
+      const target =
+        location.state?.from?.pathname ||
+        (isAdmin ? "/admin/dashboard" : "/dashboard");
+      navigate(target, { replace: true });
     } catch (err) {
       setError(extractErrorMessage(err, "Unable to sign in."));
       setFieldErrors(extractFieldErrors(err));

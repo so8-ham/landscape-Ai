@@ -10,6 +10,8 @@ import { TableSkeleton } from "../../components/common/Loader.jsx";
 import { AdminPagination } from "../../components/admin/AdminShared.jsx";
 
 const ACTION_TYPES = [
+  "USER_REGISTER",
+  "USER_LOGIN",
   "ADMIN_LOGIN",
   "ADMIN_LOGOUT",
   "USER_STATUS_CHANGED",
