@@ -166,6 +166,13 @@ const findingSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    reviewNote: {
+      type: String,
+      trim: true,
+      maxlength: [500, "Review note cannot exceed 500 characters"],
+      default: null,
+    },
   },
   {
     timestamps: true,

@@ -16,6 +16,20 @@ import UploadDocuments from "./pages/UploadDocuments.jsx";
 import Analysis from "./pages/Analysis.jsx";
 import Report from "./pages/Report.jsx";
 
+import AdminRoute from "./components/admin/AdminRoute.jsx";
+import AdminLayout from "./components/admin/AdminLayout.jsx";
+import AdminLogin from "./pages/admin/AdminLogin.jsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
+import AdminUsers from "./pages/admin/AdminUsers.jsx";
+import AdminProperties from "./pages/admin/AdminProperties.jsx";
+import AdminDocuments from "./pages/admin/AdminDocuments.jsx";
+import AdminAnalyses from "./pages/admin/AdminAnalyses.jsx";
+import AdminFindings from "./pages/admin/AdminFindings.jsx";
+import AdminReports from "./pages/admin/AdminReports.jsx";
+import AdminSystem from "./pages/admin/AdminSystem.jsx";
+import AdminActivityLogs from "./pages/admin/AdminActivityLogs.jsx";
+import AdminSettings from "./pages/admin/AdminSettings.jsx";
+
 const AppLayout = ({ children }) => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
@@ -39,6 +53,12 @@ const ProtectedPage = ({ children }) => (
   <ProtectedRoute>
     <AppLayout>{children}</AppLayout>
   </ProtectedRoute>
+);
+
+const AdminPage = ({ children }) => (
+  <AdminRoute>
+    <AdminLayout>{children}</AdminLayout>
+  </AdminRoute>
 );
 
 const App = () => {
@@ -104,6 +124,93 @@ const App = () => {
               <ProtectedPage>
                 <Report />
               </ProtectedPage>
+            }
+          />
+
+          {/* Admin Panel Routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route
+            path="/admin"
+            element={<Navigate to="/admin/dashboard" replace />}
+          />
+          <Route
+            path="/admin/dashboard"
+            element={
+              <AdminPage>
+                <AdminDashboard />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <AdminPage>
+                <AdminUsers />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/properties"
+            element={
+              <AdminPage>
+                <AdminProperties />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/documents"
+            element={
+              <AdminPage>
+                <AdminDocuments />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/analyses"
+            element={
+              <AdminPage>
+                <AdminAnalyses />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/findings"
+            element={
+              <AdminPage>
+                <AdminFindings />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/reports"
+            element={
+              <AdminPage>
+                <AdminReports />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/system"
+            element={
+              <AdminPage>
+                <AdminSystem />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/activity-logs"
+            element={
+              <AdminPage>
+                <AdminActivityLogs />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <AdminPage>
+                <AdminSettings />
+              </AdminPage>
             }
           />
 

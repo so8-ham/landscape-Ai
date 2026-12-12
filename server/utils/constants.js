@@ -1,6 +1,34 @@
 export const ACCOUNT_TYPES = ["INDIVIDUAL", "BUSINESS"];
 
-export const USER_ROLES = ["USER", "ADMIN"];
+export const USER_ROLES = ["USER", "ADMIN", "SUPER_ADMIN"];
+
+export const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN"];
+
+export const ADMIN_ACTION_TYPES = [
+  "ADMIN_LOGIN",
+  "ADMIN_LOGOUT",
+  "USER_STATUS_CHANGED",
+  "USER_ROLE_CHANGED",
+  "PROPERTY_ARCHIVED",
+  "DOCUMENT_ACCESSED",
+  "DOCUMENT_RETRY",
+  "DOCUMENT_DELETED",
+  "ANALYSIS_RETRY",
+  "FINDING_REVIEWED",
+  "REPORT_REGENERATED",
+  "SETTINGS_UPDATED",
+];
+
+export const ADMIN_TARGET_TYPES = [
+  "USER",
+  "PROPERTY",
+  "DOCUMENT",
+  "ANALYSIS",
+  "FINDING",
+  "REPORT",
+  "SETTING",
+  "SYSTEM",
+];
 
 export const PROPERTY_TYPES = [
   "Residential",

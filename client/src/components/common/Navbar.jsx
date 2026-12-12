@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
   KeyRound,
   LogOut,
   Menu,
+  ShieldCheck,
   User as UserIcon,
   X,
 } from "lucide-react";
@@ -174,6 +175,16 @@ const Navbar = ({ onOpenSidebar }) => {
                 <KeyRound size={14} strokeWidth={1.5} />
                 <span>Change Password</span>
               </button>
+              {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
+                <Link
+                  to="/admin/dashboard"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+                >
+                  <ShieldCheck size={14} strokeWidth={1.5} />
+                  <span>Admin Console</span>
+                </Link>
+              )}
               <div className="my-1 border-t border-[#E5E7EB]" />
               <button
                 type="button"

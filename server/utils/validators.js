@@ -8,6 +8,7 @@ import {
   OWNERSHIP_TYPES,
   PROPERTY_STATUSES,
   PROPERTY_TYPES,
+  USER_ROLES,
 } from "./constants.js";
 
 export const validateObjectIdParam = (paramName = "id") => [
@@ -196,4 +197,57 @@ export const findingsQueryValidator = [
     .optional()
     .isIn(FINDING_STATUSES)
     .withMessage(`status must be one of: ${FINDING_STATUSES.join(", ")}`),
+];
+
+export const updateUserStatusValidator = [
+  body("isActive")
+    .isBoolean()
+    .withMessage("isActive must be a boolean (true or false)"),
+  body("reason")
+    .optional({ nullable: true })
+    .trim()
+    .isLength({ max: 500 })
+    .withMessage("Reason cannot exceed 500 characters"),
+];
+
+export const updateUserRoleValidator = [
+  body("role")
+    .notEmpty()
+    .withMessage("role is required")
+    .isIn(USER_ROLES)
+    .withMessage(`role must be one of: ${USER_ROLES.join(", ")}`),
+  body("reason")
+    .optional({ nullable: true })
+    .trim()
+    .isLength({ max: 500 })
+    .withMessage("Reason cannot exceed 500 characters"),
+];
+
+export const reviewFindingValidator = [
+  body("status")
+    .notEmpty()
+    .withMessage("status is required")
+    .isIn(FINDING_STATUSES)
+    .withMessage(`status must be one of: ${FINDING_STATUSES.join(", ")}`),
+  body("reviewNote")
+    .optional({ nullable: true })
+    .trim()
+    .isLength({ max: 500 })
+    .withMessage("reviewNote cannot exceed 500 characters"),
+];
+
+export const updateAdminSettingsValidator = [
+  body("maxFileSizeMb")
+    .optional()
+    .isInt({ min: 1, max: 50 })
+    .withMessage("maxFileSizeMb must be an integer between 1 and 50"),
+  body("allowRegistrations")
+    .optional()
+    .isBoolean()
+    .withMessage("allowRegistrations must be a boolean"),
+  body("maintenanceNotice")
+    .optional({ nullable: true })
+    .trim()
+    .isLength({ max: 300 })
+    .withMessage("maintenanceNotice cannot exceed 300 characters"),
 ];

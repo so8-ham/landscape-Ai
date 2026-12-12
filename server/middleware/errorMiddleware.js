@@ -1,3 +1,11 @@
+const errorMetrics = {
+  total4xxErrors: 0,
+  total5xxErrors: 0,
+  lastErrorAt: null,
+};
+
+export const getSystemErrorMetrics = () => ({ ...errorMetrics });
+
 /**
  * Middleware to handle unmatched routes (404 Not Found).
  */
@@ -72,9 +80,14 @@ export const errorHandler = (err, req, res, next) => {
     errors = [{ field: err.field || "file", message }];
   }
 
-  // Log server errors without dumping sensitive request bodies or tokens
+  // Track error metrics & log server errors without dumping sensitive request bodies or tokens
   if (statusCode >= 500) {
-    console.error(`[${new Date().toISOString()}] ${statusCode} ${req.method} ${req.originalUrl} - ${message}`);
+    errorMetrics.total5xxErrors += 1;
+    errorMetrics.lastErrorAt = new Date().toISOString();
+    console.error(`[${errorMetrics.lastErrorAt}] ${statusCode} ${req.method} ${req.originalUrl} - ${message}`);
+  } else if (statusCode >= 400) {
+    errorMetrics.total4xxErrors += 1;
+    errorMetrics.lastErrorAt = new Date().toISOString();
   }
 
   const responsePayload = {

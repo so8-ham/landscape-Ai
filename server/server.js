@@ -18,6 +18,7 @@ import documentRoutes from "./routes/documentRoutes.js";
 import extractionRoutes from "./routes/extractionRoutes.js";
 import analysisRoutes from "./routes/analysisRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -111,6 +112,7 @@ app.use("/api", documentRoutes);
 app.use("/api", extractionRoutes);
 app.use("/api", analysisRoutes);
 app.use("/api", reportRoutes);
+app.use("/api/admin", adminRoutes);
 
 // ─── 404 & Centralized Error Handling ─────────────────────────────────────────
 app.use(notFound);
