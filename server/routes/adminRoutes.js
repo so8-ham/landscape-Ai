@@ -7,9 +7,11 @@ import {
   deleteAdminDocument,
   downloadAdminDocument,
   downloadAdminReport,
+  exportAdminBackup,
   getAdminActivityLogs,
   getAdminAnalyses,
   getAdminAnalysisById,
+  getAdminBackups,
   getAdminDashboardCharts,
   getAdminDashboardStats,
   getAdminDocumentById,
@@ -25,6 +27,7 @@ import {
   getAdminUserById,
   getAdminUsers,
   regenerateAdminReport,
+  restoreAdminBackup,
   retryAdminAnalysis,
   retryAdminDocument,
   reviewAdminFinding,
@@ -32,6 +35,7 @@ import {
   updateAdminUserRole,
   updateAdminUserStatus,
 } from "../controllers/adminController.js";
+import { getAdminPayments } from "../controllers/paymentController.js";
 import { authorize, protect } from "../middleware/authMiddleware.js";
 import validate from "../middleware/validateMiddleware.js";
 import {
@@ -198,6 +202,10 @@ router.get(
 
 // System, Activity Logs, Settings
 router.get("/system/health", ...adminGuard, getAdminSystemHealth);
+router.get("/backups", ...adminGuard, getAdminBackups);
+router.post("/backups/export", ...adminGuard, exportAdminBackup);
+router.post("/backups/restore", ...adminGuard, restoreAdminBackup);
+router.get("/payments", ...adminGuard, getAdminPayments);
 router.get("/activity-logs", ...adminGuard, getAdminActivityLogs);
 router.get("/settings", ...adminGuard, getAdminSettings);
 router.put(

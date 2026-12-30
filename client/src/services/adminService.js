@@ -191,3 +191,50 @@ export const updateAdminSettings = async (payload) => {
   const { data } = await api.put("/admin/settings", payload);
   return data.data.settings;
 };
+
+export const getAdminBackups = async () => {
+  const { data } = await api.get("/admin/backups");
+  return data.data.backups;
+};
+
+export const exportAdminBackupBlob = async (notes = "") => {
+  const response = await api.post(
+    "/admin/backups/export",
+    { notes },
+    { responseType: "blob" }
+  );
+  const disposition = response.headers?.["content-disposition"] || "";
+  const match = disposition.match(/filename="?([^"]+)"?/);
+  const filename = match ? match[1] : `propertyguard-backup-${Date.now()}.json`;
+
+  const blob = new Blob([response.data], { type: "application/json" });
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+  return { filename, checksum: response.headers?.["x-backup-checksum"] || "" };
+};
+
+export const restoreAdminBackupSnapshot = async ({
+  snapshot,
+  dryRun = true,
+  notes = "",
+}) => {
+  const { data } = await api.post("/admin/backups/restore", {
+    snapshot,
+    dryRun,
+    notes,
+  });
+  return data;
+};
+
+export const getAdminPayments = async (params = {}) => {
+  const { data } = await api.get("/admin/payments", {
+    params: cleanParams(params),
+  });
+  return data.data;
+};

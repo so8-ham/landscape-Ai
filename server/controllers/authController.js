@@ -1,9 +1,17 @@
+import crypto from "crypto";
 import User from "../models/User.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { generateToken } from "../utils/generateToken.js";
 import { sendError, sendSuccess } from "../utils/apiResponse.js";
 import { logAdminAction } from "../utils/adminLogger.js";
 import { USER_ROLES } from "../utils/constants.js";
+import { sendOtpEmail } from "../services/emailService.js";
+
+const generateNumericOtp = () =>
+  String(crypto.randomInt(100000, 1000000));
+
+const hashOtp = (otp) =>
+  crypto.createHash("sha256").update(String(otp)).digest("hex");
 
 /**
  * @desc    Register a new user (Individual or Business)
@@ -213,6 +221,203 @@ export const logout = asyncHandler(async (req, res) => {
     res,
     200,
     "Logged out successfully. Please remove the authentication token from client storage.",
+    {}
+  );
+});
+
+/**
+ * @desc    Send 6-digit email verification OTP
+ * @route   POST /api/auth/send-verification-otp
+ * @access  Public (rate limited)
+ */
+export const sendVerificationOtp = asyncHandler(async (req, res) => {
+  const email = (req.body.email || "").toLowerCase().trim();
+  const user = await User.findOne({ email }).select("+emailOtpHash +emailOtpExpiresAt");
+
+  if (!user) {
+    return sendSuccess(
+      res,
+      200,
+      "If an account exists for this email, a verification code has been sent.",
+      { sent: true }
+    );
+  }
+
+  if (user.isVerified) {
+    return sendSuccess(res, 200, "This email address is already verified.", {
+      alreadyVerified: true,
+    });
+  }
+
+  const otp = generateNumericOtp();
+  user.emailOtpHash = hashOtp(otp);
+  user.emailOtpExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
+  await user.save();
+
+  const mailResult = await sendOtpEmail({
+    to: user.email,
+    subject: "PropertyGuard AI - Email Verification Code",
+    heading: "Verify your email address",
+    otp,
+    expiryMinutes: 10,
+  });
+
+  return sendSuccess(res, 200, "Verification OTP generated successfully.", {
+    sent: true,
+    delivered: mailResult.delivered,
+    mode: mailResult.mode,
+    ...(mailResult.previewOtp ? { previewOtp: mailResult.previewOtp } : {}),
+  });
+});
+
+/**
+ * @desc    Verify email using 6-digit OTP
+ * @route   POST /api/auth/verify-email
+ * @access  Public (rate limited)
+ */
+export const verifyEmail = asyncHandler(async (req, res) => {
+  const email = (req.body.email || "").toLowerCase().trim();
+  const otp = String(req.body.otp || "").trim();
+
+  const user = await User.findOne({ email }).select("+emailOtpHash +emailOtpExpiresAt");
+  if (!user) {
+    return sendError(res, 400, "Invalid email or verification code");
+  }
+
+  if (user.isVerified) {
+    return sendSuccess(res, 200, "Email is already verified", {
+      user: user.toSafeObject(),
+    });
+  }
+
+  if (!user.emailOtpHash || !user.emailOtpExpiresAt) {
+    return sendError(res, 400, "No active verification code found. Please request a new OTP.");
+  }
+
+  if (user.emailOtpExpiresAt.getTime() < Date.now()) {
+    return sendError(res, 400, "Verification code has expired. Please request a new OTP.");
+  }
+
+  const expectedBuf = Buffer.from(user.emailOtpHash, "utf8");
+  const actualBuf = Buffer.from(hashOtp(otp), "utf8");
+  const isMatch =
+    expectedBuf.length === actualBuf.length &&
+    crypto.timingSafeEqual(expectedBuf, actualBuf);
+
+  if (!isMatch) {
+    return sendError(res, 400, "Invalid verification code");
+  }
+
+  user.isVerified = true;
+  user.emailOtpHash = null;
+  user.emailOtpExpiresAt = null;
+  await user.save();
+
+  return sendSuccess(res, 200, "Email verified successfully", {
+    user: user.toSafeObject(),
+  });
+});
+
+/**
+ * @desc    Request password reset 6-digit OTP
+ * @route   POST /api/auth/forgot-password
+ * @access  Public (rate limited)
+ */
+export const forgotPassword = asyncHandler(async (req, res) => {
+  const email = (req.body.email || "").toLowerCase().trim();
+  const user = await User.findOne({ email }).select(
+    "+resetPasswordOtpHash +resetPasswordOtpExpiresAt +resetPasswordAttempts"
+  );
+
+  // Generic success response when user does not exist to prevent account enumeration
+  if (!user) {
+    return sendSuccess(
+      res,
+      200,
+      "If an account exists for this email, a password reset code has been sent.",
+      { sent: true }
+    );
+  }
+
+  const otp = generateNumericOtp();
+  user.resetPasswordOtpHash = hashOtp(otp);
+  user.resetPasswordOtpExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
+  user.resetPasswordAttempts = 0;
+  await user.save();
+
+  const mailResult = await sendOtpEmail({
+    to: user.email,
+    subject: "PropertyGuard AI - Password Reset Code",
+    heading: "Reset your password",
+    otp,
+    expiryMinutes: 10,
+  });
+
+  return sendSuccess(
+    res,
+    200,
+    "Password reset OTP generated successfully.",
+    {
+      sent: true,
+      delivered: mailResult.delivered,
+      mode: mailResult.mode,
+      ...(mailResult.previewOtp ? { previewOtp: mailResult.previewOtp } : {}),
+    }
+  );
+});
+
+/**
+ * @desc    Reset password using 6-digit OTP
+ * @route   POST /api/auth/reset-password
+ * @access  Public (rate limited)
+ */
+export const resetPassword = asyncHandler(async (req, res) => {
+  const email = (req.body.email || "").toLowerCase().trim();
+  const otp = String(req.body.otp || "").trim();
+  const { newPassword } = req.body;
+
+  const user = await User.findOne({ email }).select(
+    "+password +resetPasswordOtpHash +resetPasswordOtpExpiresAt +resetPasswordAttempts"
+  );
+
+  if (!user || !user.resetPasswordOtpHash || !user.resetPasswordOtpExpiresAt) {
+    return sendError(res, 400, "Invalid or expired password reset request");
+  }
+
+  if ((user.resetPasswordAttempts || 0) >= 5) {
+    return sendError(
+      res,
+      429,
+      "Too many invalid OTP attempts. Please request a new reset code."
+    );
+  }
+
+  if (user.resetPasswordOtpExpiresAt.getTime() < Date.now()) {
+    return sendError(res, 400, "Reset code has expired. Please request a new OTP.");
+  }
+
+  const expectedBuf = Buffer.from(user.resetPasswordOtpHash, "utf8");
+  const actualBuf = Buffer.from(hashOtp(otp), "utf8");
+  const isMatch =
+    expectedBuf.length === actualBuf.length &&
+    crypto.timingSafeEqual(expectedBuf, actualBuf);
+
+  if (!isMatch) {
+    user.resetPasswordAttempts = (user.resetPasswordAttempts || 0) + 1;
+    await user.save();
+    return sendError(res, 400, "Invalid password reset code");
+  }
+
+  user.password = newPassword;
+  user.resetPasswordOtpHash = null;
+  user.resetPasswordOtpExpiresAt = null;
+  user.resetPasswordAttempts = 0;
+  await user.save();
+
+  return sendSuccess(
+    res,
+    200,
+    "Password has been reset successfully. You can now sign in with your new password.",
     {}
   );
 });

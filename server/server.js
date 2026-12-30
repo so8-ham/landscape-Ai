@@ -19,6 +19,7 @@ import extractionRoutes from "./routes/extractionRoutes.js";
 import analysisRoutes from "./routes/analysisRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -72,7 +73,16 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 app.use(morgan(NODE_ENV === "production" ? "combined" : "dev"));
-app.use(express.json({ limit: "2mb" }));
+app.use(
+  express.json({
+    limit: "5mb",
+    verify: (req, res, buf) => {
+      if (req.originalUrl?.includes("/api/payments/webhook")) {
+        req.rawBody = buf.toString("utf8");
+      }
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 
 // ─── Root & Health-Check Endpoints ────────────────────────────────────────────
@@ -112,6 +122,7 @@ app.use("/api", documentRoutes);
 app.use("/api", extractionRoutes);
 app.use("/api", analysisRoutes);
 app.use("/api", reportRoutes);
+app.use("/api/payments", paymentRoutes);
 app.use("/api/admin", adminRoutes);
 
 // ─── 404 & Centralized Error Handling ─────────────────────────────────────────

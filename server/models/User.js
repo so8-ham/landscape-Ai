@@ -63,6 +63,42 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+
+    analysisCredits: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    emailOtpHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+
+    emailOtpExpiresAt: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+
+    resetPasswordOtpHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+
+    resetPasswordOtpExpiresAt: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+
+    resetPasswordAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
   },
   {
     timestamps: true,
@@ -93,6 +129,7 @@ userSchema.methods.toSafeObject = function () {
     role: this.role,
     isVerified: this.isVerified,
     isActive: this.isActive,
+    analysisCredits: this.analysisCredits ?? 0,
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,
   };

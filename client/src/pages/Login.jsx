@@ -116,9 +116,17 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-                Password
-              </label>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-medium text-[#334155]">
+                  Password
+                </label>
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-medium text-[#0F766E] hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}

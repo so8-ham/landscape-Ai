@@ -1,8 +1,10 @@
 import { NavLink, Link } from "react-router-dom";
 import {
   Building2,
+  CreditCard,
   FolderPlus,
   LayoutDashboard,
+  MailCheck,
   Scale,
   ShieldCheck,
   X,
@@ -12,6 +14,8 @@ const NAV_ITEMS = [
   { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { to: "/properties", label: "Properties", icon: Building2 },
   { to: "/properties/new", label: "Add Property", icon: FolderPlus },
+  { to: "/billing", label: "Billing & Plans", icon: CreditCard },
+  { to: "/verify-email", label: "Verify Email", icon: MailCheck },
 ];
 
 const SidebarContent = ({ onClose }) => (

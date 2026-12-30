@@ -8,6 +8,9 @@ import Navbar from "./components/common/Navbar.jsx";
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import VerifyEmail from "./pages/VerifyEmail.jsx";
+import Billing from "./pages/Billing.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Properties from "./pages/Properties.jsx";
 import AddProperty from "./pages/AddProperty.jsx";
@@ -69,6 +72,24 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+
+          <Route
+            path="/verify-email"
+            element={
+              <ProtectedPage>
+                <VerifyEmail />
+              </ProtectedPage>
+            }
+          />
+          <Route
+            path="/billing"
+            element={
+              <ProtectedPage>
+                <Billing />
+              </ProtectedPage>
+            }
+          />
 
           <Route
             path="/dashboard"

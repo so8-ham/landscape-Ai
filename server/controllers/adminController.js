@@ -7,6 +7,11 @@ import Analysis from "../models/Analysis.js";
 import Finding from "../models/Finding.js";
 import AdminActivityLog from "../models/AdminActivityLog.js";
 import AdminSetting from "../models/AdminSetting.js";
+import DatabaseBackup from "../models/DatabaseBackup.js";
+import {
+  createDatabaseBackup,
+  restoreDatabaseBackup,
+} from "../services/backupService.js";
 
 import asyncHandler from "../utils/asyncHandler.js";
 import { generateToken } from "../utils/generateToken.js";
@@ -1448,4 +1453,80 @@ export const updateAdminSettings = asyncHandler(async (req, res) => {
       updatedAt: setting.updatedAt,
     },
   });
+});
+
+// ─── 11. Database Backup & Recovery ───────────────────────────────────────────
+
+export const getAdminBackups = asyncHandler(async (req, res) => {
+  const backups = await DatabaseBackup.find({})
+    .populate("triggeredBy", "name email role")
+    .sort({ createdAt: -1 })
+    .limit(30)
+    .lean();
+
+  return sendSuccess(res, 200, "Database backup history retrieved", {
+    backups,
+  });
+});
+
+export const exportAdminBackup = asyncHandler(async (req, res) => {
+  const { record, payloadString } = await createDatabaseBackup({
+    triggeredBy: req.user._id,
+    source: "ADMIN_UI",
+    notes: req.body?.notes || "Manual backup exported via Admin Console",
+  });
+
+  await logAdminAction({
+    adminId: req.user._id,
+    actionType: "BACKUP_EXPORT",
+    targetType: "DATABASE",
+    targetId: record._id,
+    outcome: "SUCCESS",
+    reason: `Exported ${record.totalDocuments} records (${record.backupName})`,
+    metadata: {
+      sizeBytes: record.sizeBytes,
+      checksumSha256: record.checksumSha256,
+    },
+    req,
+  });
+
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader(
+    "Content-Disposition",
+    `attachment; filename="${record.backupName}"`
+  );
+  res.setHeader("X-Backup-Checksum", record.checksumSha256);
+  return res.status(200).send(payloadString);
+});
+
+export const restoreAdminBackup = asyncHandler(async (req, res) => {
+  const { snapshot, dryRun = true, notes = null } = req.body;
+
+  const result = await restoreDatabaseBackup({
+    snapshot,
+    dryRun: Boolean(dryRun),
+    triggeredBy: req.user._id,
+    notes,
+  });
+
+  if (!dryRun) {
+    await logAdminAction({
+      adminId: req.user._id,
+      actionType: "BACKUP_RESTORE",
+      targetType: "DATABASE",
+      outcome: "SUCCESS",
+      reason: notes || "Database snapshot restored via Admin Console",
+      metadata: { checksumSha256: result.checksumSha256 },
+      req,
+    });
+  }
+
+  return sendSuccess(
+    res,
+    200,
+    dryRun
+      ? "Backup snapshot verified (dry run — no data modified)"
+      : "Backup snapshot restored successfully",
+    result
+  );
 });

@@ -259,3 +259,74 @@ export const updateAdminSettingsValidator = [
     .isLength({ max: 300 })
     .withMessage("maintenanceNotice cannot exceed 300 characters"),
 ];
+
+export const emailOnlyValidator = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .isEmail()
+    .withMessage("Please provide a valid email address")
+    .normalizeEmail(),
+];
+
+export const verifyEmailOtpValidator = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .isEmail()
+    .withMessage("Please provide a valid email address")
+    .normalizeEmail(),
+  body("otp")
+    .trim()
+    .notEmpty()
+    .withMessage("OTP is required")
+    .matches(/^\d{6}$/)
+    .withMessage("OTP must be a 6-digit number"),
+];
+
+export const resetPasswordValidator = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .isEmail()
+    .withMessage("Please provide a valid email address")
+    .normalizeEmail(),
+  body("otp")
+    .trim()
+    .notEmpty()
+    .withMessage("OTP is required")
+    .matches(/^\d{6}$/)
+    .withMessage("OTP must be a 6-digit number"),
+  body("newPassword")
+    .notEmpty()
+    .withMessage("New password is required")
+    .isLength({ min: 6, max: 128 })
+    .withMessage("New password must be between 6 and 128 characters"),
+];
+
+export const createPaymentOrderValidator = [
+  body("planId")
+    .trim()
+    .notEmpty()
+    .withMessage("planId is required")
+    .isIn(["BASIC_PACK", "PRO_PACK", "ENTERPRISE_PACK"])
+    .withMessage("Invalid planId selected"),
+];
+
+export const verifyPaymentValidator = [
+  body("razorpay_order_id")
+    .trim()
+    .notEmpty()
+    .withMessage("razorpay_order_id is required"),
+  body("razorpay_payment_id")
+    .trim()
+    .notEmpty()
+    .withMessage("razorpay_payment_id is required"),
+  body("razorpay_signature")
+    .trim()
+    .notEmpty()
+    .withMessage("razorpay_signature is required"),
+];
