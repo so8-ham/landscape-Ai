@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "PropertyGuard AI",
+    "slug": "propertyguard-ai",
+    "scheme": "propertyguard",
+    "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/fc37efae-7129-4a9b-a40e-bd96bbe6d5f4"
+    },
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow PropertyGuard AI to access your photos to upload property documents.",
+          "cameraPermission": "Allow PropertyGuard AI to use the camera to capture property documents."
+        }
+      ],
+      "expo-document-picker",
+      "expo-sharing",
+      "expo-web-browser"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.propertyguard.ai",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F7F5",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "fc37efae-7129-4a9b-a40e-bd96bbe6d5f4"
+      }
+    }
+  }
+}
