@@ -6,6 +6,15 @@ import Sidebar from "./components/common/Sidebar.jsx";
 import Navbar from "./components/common/Navbar.jsx";
 
 import Home from "./pages/Home.jsx";
+import AboutUs from "./pages/AboutUs.jsx";
+import Services from "./pages/Services.jsx";
+import Blog from "./pages/Blog.jsx";
+import Careers from "./pages/Careers.jsx";
+import ContactUs from "./pages/ContactUs.jsx";
+import Clients from "./pages/Clients.jsx";
+import Testimonials from "./pages/Testimonials.jsx";
+import Faqs from "./pages/Faqs.jsx";
+import Legal from "./pages/Legal.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
@@ -23,6 +32,7 @@ import AdminRoute from "./components/admin/AdminRoute.jsx";
 import AdminLayout from "./components/admin/AdminLayout.jsx";
 import AdminLogin from "./pages/admin/AdminLogin.jsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
+import AdminCms from "./pages/admin/AdminCms.jsx";
 import AdminUsers from "./pages/admin/AdminUsers.jsx";
 import AdminProperties from "./pages/admin/AdminProperties.jsx";
 import AdminDocuments from "./pages/admin/AdminDocuments.jsx";
@@ -70,6 +80,17 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/faqs" element={<Faqs />} />
+          <Route path="/legal" element={<Legal />} />
+          <Route path="/privacy" element={<Legal />} />
+          <Route path="/terms" element={<Legal />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -159,6 +180,14 @@ const App = () => {
             element={
               <AdminPage>
                 <AdminDashboard />
+              </AdminPage>
+            }
+          />
+          <Route
+            path="/admin/cms"
+            element={
+              <AdminPage>
+                <AdminCms />
               </AdminPage>
             }
           />

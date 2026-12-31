@@ -7,6 +7,7 @@ import {
   Cpu,
   FileBarChart,
   FileText,
+  Globe,
   History,
   LayoutDashboard,
   LogOut,
@@ -21,6 +22,7 @@ import { adminLogoutApi } from "../../services/adminService.js";
 
 const ADMIN_NAV = [
   { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/admin/cms", label: "Website CMS", icon: Globe },
   { to: "/admin/users", label: "User Management", icon: Users },
   { to: "/admin/properties", label: "Property Management", icon: Building2 },
   { to: "/admin/documents", label: "Document Management", icon: FileText },
