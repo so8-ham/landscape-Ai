@@ -128,11 +128,11 @@ const Billing = () => {
           </p>
         </div>
 
-        <div className="rounded-lg border border-[#99F6E4] bg-[#F0FDFA] px-4 py-2.5">
-          <span className="block text-[11px] font-medium uppercase tracking-wider text-[#0F766E]">
+        <div className="rounded-2xl border border-[#BFE0E3] bg-[#EAF4F4] px-5 py-2.5">
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#438D93]">
             Available Credits
           </span>
-          <span className="text-2xl font-bold text-[#0F172A] tabular-nums">
+          <span className="text-2xl font-bold text-[#111111] tabular-nums">
             {credits}
           </span>
         </div>
@@ -167,10 +167,10 @@ const Billing = () => {
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className={`flex flex-col rounded-lg border bg-white p-6 ${
+            className={`flex flex-col rounded-3xl border bg-white p-7 ${
               plan.popular
-                ? "border-[#0F766E] ring-1 ring-[#0F766E]/20"
-                : "border-[#E5E7EB]"
+                ? "border-[#438D93] ring-1 ring-[#438D93]/20"
+                : "border-[#E6DFD5]"
             }`}
           >
             <div className="flex items-center justify-between">
@@ -215,7 +215,7 @@ const Billing = () => {
               type="button"
               disabled={!gatewayConfigured || processingPlanId === plan.id}
               onClick={() => handleCheckout(plan)}
-              className="mt-6 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-5 text-sm font-medium text-white hover:bg-[#2A2A2A] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {processingPlanId === plan.id ? (
                 <InlineSpinner size={16} />

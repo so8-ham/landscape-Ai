@@ -21,20 +21,20 @@ const NAV_ITEMS = [
 const SidebarContent = ({ onClose }) => (
   <div className="flex h-full flex-col justify-between bg-white">
     <div>
-      <div className="flex h-14 items-center justify-between border-b border-[#E5E7EB] px-5">
+      <div className="flex h-16 items-center justify-between border-b border-[#ECE6DD] px-5">
         <Link
           to="/dashboard"
           onClick={onClose}
-          className="flex items-center gap-2.5 text-[#0F172A]"
+          className="flex items-center gap-2.5 text-[#111111]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F766E] text-white">
-            <ShieldCheck size={17} strokeWidth={1.75} />
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#438D93] text-white">
+            <ShieldCheck size={17} strokeWidth={2} />
           </span>
           <div className="leading-tight">
-            <span className="block text-sm font-semibold tracking-tight">
-              PropertyGuard
+            <span className="block text-sm font-bold tracking-tight">
+              PropertyGuard<span className="text-[#438D93]">.</span>
             </span>
-            <span className="block text-[10px] font-medium uppercase tracking-wider text-[#64748B]">
+            <span className="block text-[10px] font-medium uppercase tracking-wider text-[#666666]">
               Due Diligence
             </span>
           </div>
@@ -45,7 +45,7 @@ const SidebarContent = ({ onClose }) => (
             type="button"
             onClick={onClose}
             aria-label="Close navigation"
-            className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] lg:hidden"
+            className="rounded-full p-1.5 text-[#666666] hover:bg-[#FAF7F2] hover:text-[#111111] lg:hidden"
           >
             <X size={18} strokeWidth={1.5} />
           </button>
@@ -53,7 +53,7 @@ const SidebarContent = ({ onClose }) => (
       </div>
 
       <nav className="space-y-1 px-3 py-4" aria-label="Workspace navigation">
-        <p className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+        <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#777777]">
           Workspace
         </p>
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
@@ -63,27 +63,27 @@ const SidebarContent = ({ onClose }) => (
             end={to === "/properties"}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex min-h-[40px] items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+              `flex min-h-[40px] items-center gap-2.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#F0FDFA] text-[#0F766E]"
-                  : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                  ? "bg-[#111111] text-white"
+                  : "text-[#444444] hover:bg-[#FAF7F2] hover:text-[#111111]"
               }`
             }
           >
-            <Icon size={17} strokeWidth={1.6} />
+            <Icon size={16} strokeWidth={1.7} />
             <span>{label}</span>
           </NavLink>
         ))}
       </nav>
     </div>
 
-    <div className="border-t border-[#E5E7EB] p-4">
-      <div className="rounded-md border border-[#E5E7EB] bg-[#F7F7F5] p-3">
-        <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-[#334155]">
-          <Scale size={13} strokeWidth={1.75} className="text-[#0F766E]" />
+    <div className="border-t border-[#ECE6DD] p-4">
+      <div className="rounded-2xl border border-[#ECE6DD] bg-[#FAF7F2] p-3.5">
+        <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[#111111]">
+          <Scale size={13} strokeWidth={1.8} className="text-[#438D93]" />
           <span>Decision-Support Tool</span>
         </div>
-        <p className="text-[11px] leading-relaxed text-[#64748B]">
+        <p className="text-[11px] leading-relaxed text-[#666666]">
           Automated checks highlight potential discrepancies only. Always verify
           originals with a property-law advocate.
         </p>

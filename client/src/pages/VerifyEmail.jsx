@@ -73,7 +73,7 @@ const VerifyEmail = () => {
         </p>
       </div>
 
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-6">
+      <div className="rounded-3xl border border-[#E6DFD5] bg-white p-7">
         {user?.isVerified ? (
           <div className="flex items-start gap-3 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] p-4">
             <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[#15803D]" />
@@ -134,7 +134,7 @@ const VerifyEmail = () => {
                 type="button"
                 onClick={handleSendOtp}
                 disabled={loading || !email}
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-5 text-sm font-medium text-white hover:bg-[#2A2A2A] disabled:opacity-60"
               >
                 {loading && <InlineSpinner size={16} />}
                 <span>{loading ? "Sending..." : "Send Verification OTP"}</span>

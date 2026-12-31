@@ -119,17 +119,17 @@ const Navbar = ({ onOpenSidebar }) => {
 
   return (
     <>
-      <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E7EB] bg-white px-4 sm:px-6">
+      <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#ECE6DD] bg-[#FAF7F2]/95 px-4 backdrop-blur-sm sm:px-6">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenSidebar}
             aria-label="Open navigation"
-            className="flex h-10 w-10 items-center justify-center rounded-md text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6DFD5] bg-white text-[#111111] lg:hidden"
           >
-            <Menu size={20} strokeWidth={1.5} />
+            <Menu size={19} strokeWidth={1.6} />
           </button>
-          <h1 className="text-sm font-semibold text-[#0F172A] sm:text-base">
+          <h1 className="text-sm font-bold text-[#111111] sm:text-base">
             {getRouteTitle(location.pathname)}
           </h1>
         </div>
@@ -138,9 +138,9 @@ const Navbar = ({ onOpenSidebar }) => {
           {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
             <Link
               to="/admin/dashboard"
-              className="hidden items-center gap-1.5 rounded-md border border-[#0F766E] bg-[#F0FDFA] px-3 py-1.5 text-xs font-medium text-[#0F766E] hover:bg-[#CCFBF1] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-[#438D93] bg-[#EAF4F4] px-3.5 py-1.5 text-xs font-semibold text-[#438D93] hover:bg-[#D9ECEE] sm:inline-flex"
             >
-              <ShieldCheck size={14} strokeWidth={1.6} />
+              <ShieldCheck size={14} strokeWidth={1.7} />
               <span>Admin Console</span>
             </Link>
           )}
@@ -148,9 +148,9 @@ const Navbar = ({ onOpenSidebar }) => {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex min-h-[40px] items-center gap-2 rounded-md border border-[#E5E7EB] bg-white px-3 py-1.5 text-sm text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="flex min-h-[40px] items-center gap-2 rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1.5 text-sm text-[#111111] hover:border-[#111111]"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F1F5F9] text-xs font-semibold text-[#0F766E]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#111111] text-xs font-semibold text-white">
               {user?.name?.charAt(0)?.toUpperCase() || "U"}
             </span>
             <span className="hidden max-w-[140px] truncate font-medium sm:inline">

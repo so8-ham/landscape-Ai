@@ -47,7 +47,7 @@ const AppLayout = ({ children }) => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#F7F7F5] text-[#0F172A]">
+    <div className="flex min-h-screen bg-[#FAF7F2] text-[#111111]">
       <Sidebar
         mobileOpen={mobileSidebarOpen}
         onClose={() => setMobileSidebarOpen(false)}

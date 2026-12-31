@@ -61,7 +61,7 @@ const Dashboard = () => {
 
         <Link
           to="/properties/new"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59]"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white hover:bg-[#2A2A2A]"
         >
           <Plus size={16} strokeWidth={1.75} />
           <span>New Property Dossier</span>

@@ -46,20 +46,20 @@ const getAdminPageTitle = (pathname) => {
 const SidebarBody = ({ onClose, onLogout }) => (
   <div className="flex h-full flex-col justify-between bg-white">
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#E5E7EB] px-5">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#ECE6DD] px-5">
         <Link
           to="/admin/dashboard"
           onClick={onClose}
-          className="flex items-center gap-2.5 text-[#0F172A]"
+          className="flex items-center gap-2.5 text-[#111111]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F766E] text-white">
-            <ShieldCheck size={17} strokeWidth={1.75} />
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#438D93] text-white">
+            <ShieldCheck size={17} strokeWidth={2} />
           </span>
           <div className="leading-tight">
-            <span className="block text-sm font-semibold tracking-tight">
-              PropertyGuard
+            <span className="block text-sm font-bold tracking-tight">
+              PropertyGuard<span className="text-[#438D93]">.</span>
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#438D93]">
               Admin Console
             </span>
           </div>
@@ -70,7 +70,7 @@ const SidebarBody = ({ onClose, onLogout }) => (
             type="button"
             onClick={onClose}
             aria-label="Close admin sidebar"
-            className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F1F5F9] lg:hidden"
+            className="rounded-full p-1.5 text-[#666666] hover:bg-[#FAF7F2] lg:hidden"
           >
             <X size={18} strokeWidth={1.5} />
           </button>
@@ -78,7 +78,7 @@ const SidebarBody = ({ onClose, onLogout }) => (
       </div>
 
       <nav
-        className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3"
+        className="flex-1 space-y-1 overflow-y-auto px-3 py-3"
         aria-label="Admin navigation"
       >
         {ADMIN_NAV.map(({ to, label, icon: Icon }) => (
@@ -87,10 +87,10 @@ const SidebarBody = ({ onClose, onLogout }) => (
             to={to}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex min-h-[38px] items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+              `flex min-h-[38px] items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                 isActive
-                  ? "bg-[#F0FDFA] text-[#0F766E]"
-                  : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                  ? "bg-[#111111] text-white"
+                  : "text-[#444444] hover:bg-[#FAF7F2] hover:text-[#111111]"
               }`
             }
           >
@@ -101,11 +101,11 @@ const SidebarBody = ({ onClose, onLogout }) => (
       </nav>
     </div>
 
-    <div className="border-t border-[#E5E7EB] p-3">
+    <div className="border-t border-[#ECE6DD] p-3">
       <button
         type="button"
         onClick={onLogout}
-        className="flex min-h-[38px] w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#DC2626] hover:bg-[#FEF2F2]"
+        className="flex min-h-[38px] w-full items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#DC2626] hover:bg-[#FEF2F2]"
       >
         <LogOut size={16} strokeWidth={1.6} />
         <span>Logout</span>
@@ -131,8 +131,8 @@ const AdminLayout = ({ children }) => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F7F7F5] text-[#0F172A]">
-      <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:block">
+    <div className="flex min-h-screen bg-[#FAF7F2] text-[#111111]">
+      <aside className="hidden w-64 shrink-0 border-r border-[#ECE6DD] bg-white lg:block">
         <div className="sticky top-0 h-screen">
           <SidebarBody onLogout={handleLogout} />
         </div>
@@ -141,10 +141,10 @@ const AdminLayout = ({ children }) => {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0F172A]/40"
+            className="fixed inset-0 bg-black/40"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 h-full w-64 border-r border-[#E5E7EB] bg-white">
+          <aside className="relative z-10 h-full w-64 border-r border-[#ECE6DD] bg-white">
             <SidebarBody
               onClose={() => setMobileOpen(false)}
               onLogout={handleLogout}
@@ -154,17 +154,17 @@ const AdminLayout = ({ children }) => {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E7EB] bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#ECE6DD] bg-[#FAF7F2]/95 px-4 backdrop-blur-sm sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open admin menu"
-              className="flex h-9 w-9 items-center justify-center rounded-md text-[#475569] hover:bg-[#F1F5F9] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6DFD5] bg-white text-[#111111] lg:hidden"
             >
-              <Menu size={19} strokeWidth={1.6} />
+              <Menu size={18} strokeWidth={1.6} />
             </button>
-            <h1 className="text-sm font-semibold text-[#0F172A] sm:text-base">
+            <h1 className="text-sm font-bold text-[#111111] sm:text-base">
               {getAdminPageTitle(location.pathname)}
             </h1>
           </div>
@@ -172,15 +172,15 @@ const AdminLayout = ({ children }) => {
           <div className="flex items-center gap-3">
             <Link
               to="/dashboard"
-              className="hidden rounded-md border border-[#E5E7EB] px-2.5 py-1 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] sm:inline-block"
+              className="hidden rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444444] hover:border-[#111111] hover:text-[#111111] sm:inline-block"
             >
               User Workspace
             </Link>
-            <div className="flex items-center gap-2 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-2.5 py-1">
-              <span className="font-mono-id rounded bg-[#F0FDFA] px-1.5 py-0.5 text-[10px] font-semibold text-[#0F766E]">
+            <div className="flex items-center gap-2 rounded-full border border-[#E6DFD5] bg-white px-3 py-1">
+              <span className="font-mono-id rounded-full bg-[#EAF4F4] px-2 py-0.5 text-[10px] font-bold text-[#438D93]">
                 {user?.role}
               </span>
-              <span className="hidden max-w-[140px] truncate text-xs font-medium text-[#0F172A] sm:inline">
+              <span className="hidden max-w-[140px] truncate text-xs font-semibold text-[#111111] sm:inline">
                 {user?.name}
               </span>
             </div>
