@@ -258,6 +258,18 @@ const siteContentSchema = new mongoose.Schema(
           description: "Structured risk briefs for commercial acquisitions.",
           logoUrl: "",
         },
+        {
+          name: "Deccan Legal Associates",
+          type: "Advisory Alliance",
+          description: "Faster property deed prep and citation verification before client meetings.",
+          logoUrl: "",
+        },
+        {
+          name: "ClearPlot PropTech",
+          type: "Technology Partner",
+          description: "Integrated document verification workflows for verified property listings.",
+          logoUrl: "",
+        },
       ],
     },
     testimonials: {

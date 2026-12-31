@@ -1,60 +1,86 @@
 import { Quote, Star } from "lucide-react";
 import SiteLayout, { useSiteContent } from "../components/site/SiteLayout.jsx";
-import { PageLoader } from "../components/common/Loader.jsx";
+
+const DEFAULT_TESTIMONIALS = [
+  {
+    name: "Anirban Roy",
+    role: "Property Buyer",
+    company: "Kolkata",
+    rating: 5,
+    quote:
+      "PropertyGuard AI immediately caught an area mismatch between our draft Sale Deed and the Encumbrance Certificate before we paid the token amount.",
+  },
+  {
+    name: "Priya Deshmukh",
+    role: "Real Estate Consultant",
+    company: "Pune",
+    rating: 5,
+    quote:
+      "The page-level citations save our team hours. Clients appreciate receiving a clean, objective PDF dossier before visiting legal counsel.",
+  },
+  {
+    name: "Rohan Kulkarni",
+    role: "Managing Partner",
+    company: "Deccan Realty Group",
+    rating: 5,
+    quote:
+      "Having structured fields for Survey, Plot, and Khata numbers across states makes portfolio reviews dramatically simpler.",
+  },
+];
 
 const Testimonials = () => {
-  const { content, loading } = useSiteContent();
-  const testimonials = content?.testimonials || [];
+  const { content } = useSiteContent();
+  const testimonials =
+    content?.testimonials?.length > 0
+      ? content.testimonials
+      : DEFAULT_TESTIMONIALS;
 
   return (
     <SiteLayout content={content}>
-      <section className="bg-[#0B1E3B] py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#99F6E4]">
+      <section className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#438D93]">
             Testimonials & Reviews
           </p>
-          <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-            Customer Stories & Verification Experiences
+          <h1 className="mt-3 text-3xl font-bold text-[#111111] sm:text-5xl">
+            Real feedback,{" "}
+            <span className="text-[#438D93]">from real buyers.</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[#CBD5E1]">
-            Feedback from property buyers, consultants, and real-estate firms
-            across India.
+          <p className="mt-4 text-base text-[#525252]">
+            Experiences from property buyers, consultants, and real-estate
+            teams using PropertyGuard AI across India.
           </p>
         </div>
       </section>
 
-      {loading ? (
-        <PageLoader label="Loading testimonials..." />
-      ) : (
-        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-3">
-            {testimonials.map((item) => (
-              <div
-                key={item.name}
-                className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-6"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-0.5 text-[#D97706]">
-                    {Array.from({ length: item.rating || 5 }).map((_, i) => (
-                      <Star key={i} size={15} fill="currentColor" />
-                    ))}
-                  </div>
-                  <Quote size={18} className="text-[#CBD5E1]" />
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div className="grid gap-6 md:grid-cols-3">
+          {testimonials.map((item) => (
+            <div
+              key={item.name}
+              className="flex flex-col rounded-3xl border border-[#E6DFD5] bg-white p-7"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex gap-0.5 text-[#D97706]">
+                  {Array.from({ length: item.rating || 5 }).map((_, i) => (
+                    <Star key={i} size={15} fill="currentColor" />
+                  ))}
                 </div>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#334155]">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-                <div className="mt-5 border-t border-[#F1F5F9] pt-4">
-                  <p className="text-sm font-bold text-[#0B1E3B]">{item.name}</p>
-                  <p className="text-xs text-[#64748B]">
-                    {item.role} • {item.company}
-                  </p>
-                </div>
+                <Quote size={18} className="text-[#D8D0C5]" />
               </div>
-            ))}
-          </div>
-        </section>
-      )}
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-[#444444]">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+              <div className="mt-5 border-t border-[#F0EAE2] pt-4">
+                <p className="text-sm font-bold text-[#111111]">{item.name}</p>
+                <p className="text-xs text-[#666666]">
+                  {item.role} • {item.company}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </SiteLayout>
   );
 };
