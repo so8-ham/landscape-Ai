@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Building2, MapPin, Ruler } from "lucide-react";
 import {
   AREA_UNITS,
   INDIAN_STATES,
@@ -6,6 +7,25 @@ import {
   PROPERTY_TYPES,
 } from "../../utils/formatDate.js";
 import { InlineSpinner } from "../common/Loader.jsx";
+
+const SectionHeader = ({ step, title, subtitle, icon: Icon }) => (
+  <div className="flex items-start gap-3.5 border-b border-[#F0EAE2] pb-5">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EAF4F4] text-[#438D93]">
+      <Icon size={18} strokeWidth={1.8} />
+    </span>
+    <div>
+      <div className="flex items-center gap-2">
+        <span className="font-mono-id rounded-full bg-[#FAF7F2] px-2.5 py-0.5 text-[10px] font-bold text-[#438D93]">
+          STEP {step}
+        </span>
+        <h2 className="text-base font-bold text-[#111111]">{title}</h2>
+      </div>
+      {subtitle && (
+        <p className="mt-1 text-xs text-[#666666]">{subtitle}</p>
+      )}
+    </div>
+  </div>
+);
 
 const PropertyForm = ({
   initialValues = {},
@@ -58,30 +78,31 @@ const PropertyForm = ({
     onSubmit(payload);
   };
 
+  const labelClass = "mb-1.5 block text-xs font-semibold text-[#333333]";
   const inputClass =
-    "min-h-[42px] w-full rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none";
+    "min-h-[46px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2.5 text-sm text-[#111111] placeholder:text-[#9A9287] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-5 py-3.5 text-xs font-medium text-[#DC2626]">
           {error}
         </div>
       )}
 
       {/* Section 1: Basic Details */}
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <h2 className="text-sm font-semibold text-[#0F172A]">
-          1. Property Classification
-        </h2>
-        <p className="mt-0.5 text-xs text-[#64748B]">
-          Give this dossier a clear reference name and ownership category.
-        </p>
+      <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6 shadow-xs sm:p-8">
+        <SectionHeader
+          step="01"
+          icon={Building2}
+          title="Property Classification"
+          subtitle="Give this dossier a clear reference name and ownership category."
+        />
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-3">
           <div className="sm:col-span-3">
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Property Name *
+            <label className={labelClass}>
+              Property Name <span className="text-[#438D93]">*</span>
             </label>
             <input
               type="text"
@@ -92,15 +113,15 @@ const PropertyForm = ({
               className={inputClass}
             />
             {fieldErrors.propertyName && (
-              <p className="mt-1 text-xs text-[#DC2626]">
+              <p className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.propertyName}
               </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Property Type *
+            <label className={labelClass}>
+              Property Type <span className="text-[#438D93]">*</span>
             </label>
             <select
               value={form.propertyType}
@@ -116,9 +137,7 @@ const PropertyForm = ({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Ownership Type
-            </label>
+            <label className={labelClass}>Ownership Type</label>
             <select
               value={form.ownershipType}
               onChange={(e) => updateField("ownershipType", e.target.value)}
@@ -134,9 +153,7 @@ const PropertyForm = ({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Supplied Current Owner
-            </label>
+            <label className={labelClass}>Supplied Current Owner</label>
             <input
               type="text"
               value={form.currentOwnerName}
@@ -149,14 +166,18 @@ const PropertyForm = ({
       </div>
 
       {/* Section 2: Location */}
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <h2 className="text-sm font-semibold text-[#0F172A]">
-          2. Location Details
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+      <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6 shadow-xs sm:p-8">
+        <SectionHeader
+          step="02"
+          icon={MapPin}
+          title="Location Details"
+          subtitle="Provide the Indian state, district, and full street address."
+        />
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              State / Union Territory *
+            <label className={labelClass}>
+              State / Union Territory <span className="text-[#438D93]">*</span>
             </label>
             <input
               type="text"
@@ -173,13 +194,15 @@ const PropertyForm = ({
               ))}
             </datalist>
             {fieldErrors.state && (
-              <p className="mt-1 text-xs text-[#DC2626]">{fieldErrors.state}</p>
+              <p className="mt-1.5 text-xs text-[#DC2626]">
+                {fieldErrors.state}
+              </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              District *
+            <label className={labelClass}>
+              District <span className="text-[#438D93]">*</span>
             </label>
             <input
               type="text"
@@ -190,16 +213,14 @@ const PropertyForm = ({
               className={inputClass}
             />
             {fieldErrors.district && (
-              <p className="mt-1 text-xs text-[#DC2626]">
+              <p className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.district}
               </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              City / Town
-            </label>
+            <label className={labelClass}>City / Town</label>
             <input
               type="text"
               value={form.city}
@@ -209,10 +230,8 @@ const PropertyForm = ({
             />
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Locality / Mouza / Village
-            </label>
+          <div className="sm:col-span-2">
+            <label className={labelClass}>Locality / Mouza / Village</label>
             <input
               type="text"
               value={form.locality}
@@ -223,9 +242,7 @@ const PropertyForm = ({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              PIN Code
-            </label>
+            <label className={labelClass}>PIN Code</label>
             <input
               type="text"
               maxLength={6}
@@ -235,15 +252,15 @@ const PropertyForm = ({
               className={`font-mono-id ${inputClass}`}
             />
             {fieldErrors.pincode && (
-              <p className="mt-1 text-xs text-[#DC2626]">
+              <p className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.pincode}
               </p>
             )}
           </div>
 
           <div className="sm:col-span-3">
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Full Property Address *
+            <label className={labelClass}>
+              Full Property Address <span className="text-[#438D93]">*</span>
             </label>
             <textarea
               rows={2}
@@ -251,10 +268,10 @@ const PropertyForm = ({
               value={form.fullAddress}
               onChange={(e) => updateField("fullAddress", e.target.value)}
               placeholder="Complete street, plot, village/ward, and taluk/sub-division address"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
+              className="w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-3 text-sm text-[#111111] placeholder:text-[#9A9287] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
             />
             {fieldErrors.fullAddress && (
-              <p className="mt-1 text-xs text-[#DC2626]">
+              <p className="mt-1.5 text-xs text-[#DC2626]">
                 {fieldErrors.fullAddress}
               </p>
             )}
@@ -263,19 +280,17 @@ const PropertyForm = ({
       </div>
 
       {/* Section 3: State Land Identifiers & Area */}
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <h2 className="text-sm font-semibold text-[#0F172A]">
-          3. Land Identifiers & Measurements
-        </h2>
-        <p className="mt-0.5 text-xs text-[#64748B]">
-          Enter only the identifiers applicable to your state (all optional).
-        </p>
+      <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6 shadow-xs sm:p-8">
+        <SectionHeader
+          step="03"
+          icon={Ruler}
+          title="Land Identifiers & Measurements"
+          subtitle="Enter only the identifiers applicable to your state (all optional)."
+        />
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Survey Number
-            </label>
+            <label className={labelClass}>Survey Number</label>
             <input
               type="text"
               value={form.surveyNumber}
@@ -285,9 +300,7 @@ const PropertyForm = ({
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Plot / Dag Number
-            </label>
+            <label className={labelClass}>Plot / Dag Number</label>
             <input
               type="text"
               value={form.plotNumber}
@@ -297,44 +310,39 @@ const PropertyForm = ({
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Khata Number
-            </label>
+            <label className={labelClass}>Khata Number</label>
             <input
               type="text"
               value={form.khataNumber}
               onChange={(e) => updateField("khataNumber", e.target.value)}
+              placeholder="Optional"
               className={`font-mono-id ${inputClass}`}
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Khasra Number
-            </label>
+            <label className={labelClass}>Khasra Number</label>
             <input
               type="text"
               value={form.khasraNumber}
               onChange={(e) => updateField("khasraNumber", e.target.value)}
+              placeholder="Optional"
               className={`font-mono-id ${inputClass}`}
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Khatian Number
-            </label>
+            <label className={labelClass}>Khatian Number</label>
             <input
               type="text"
               value={form.khatianNumber}
               onChange={(e) => updateField("khatianNumber", e.target.value)}
+              placeholder="Optional"
               className={`font-mono-id ${inputClass}`}
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-                Area
-              </label>
+              <label className={labelClass}>Area</label>
               <input
                 type="number"
                 min="0"
@@ -346,9 +354,7 @@ const PropertyForm = ({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-                Unit
-              </label>
+              <label className={labelClass}>Unit</label>
               <select
                 value={form.areaUnit}
                 onChange={(e) => updateField("areaUnit", e.target.value)}
@@ -364,26 +370,25 @@ const PropertyForm = ({
           </div>
 
           <div className="sm:col-span-3">
-            <label className="mb-1.5 block text-xs font-medium text-[#334155]">
-              Notes / Context
-            </label>
+            <label className={labelClass}>Notes / Context</label>
             <textarea
               rows={2}
               value={form.description}
               onChange={(e) => updateField("description", e.target.value)}
               placeholder="Optional background notes about transaction or seller history"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
+              className="w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-3 text-sm text-[#111111] placeholder:text-[#9A9287] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-3">
+      {/* Action Bar */}
+      <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[42px] rounded-md border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-medium text-[#475569] hover:bg-[#F8FAFC]"
+            className="h-12 rounded-full border border-[#111111]/25 bg-white px-7 text-sm font-medium text-[#111111] transition-colors hover:border-[#111111]"
           >
             Cancel
           </button>
@@ -391,7 +396,7 @@ const PropertyForm = ({
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#0F766E] px-5 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#111111] px-8 text-sm font-medium text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60"
         >
           {loading && <InlineSpinner size={15} />}
           <span>{submitLabel}</span>

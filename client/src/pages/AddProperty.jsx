@@ -30,19 +30,19 @@ const AddProperty = () => {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
+    <div className="mx-auto max-w-4xl space-y-6 pb-8">
       <div>
         <Link
           to="/properties"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] hover:text-[#0F172A]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444444] transition-colors hover:border-[#111111] hover:text-[#111111]"
         >
-          <ArrowLeft size={14} strokeWidth={1.6} />
+          <ArrowLeft size={13} strokeWidth={1.8} />
           <span>Back to Properties</span>
         </Link>
-        <h2 className="mt-2 text-xl font-bold text-[#0F172A]">
-          Create Property Dossier
+        <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+          Create Property <span className="text-[#438D93]">Dossier.</span>
         </h2>
-        <p className="mt-0.5 text-sm text-[#475569]">
+        <p className="mt-1.5 text-sm text-[#555555]">
           Add property reference details before uploading legal and revenue
           documents.
         </p>
