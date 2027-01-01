@@ -1,6 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  Activity,
+  AlertTriangle,
+  ArrowRight,
+  Briefcase,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Cpu,
+  FileText,
+  Globe,
+  User as UserIcon,
+  Users,
+  XCircle,
+} from "lucide-react";
+import {
   getAdminDashboardCharts,
   getAdminDashboardStats,
   getAdminRecentActivity,
@@ -26,7 +41,7 @@ const SEVERITY_CHART_COLORS = {
 
 const ANALYSIS_STATUS_COLORS = {
   COMPLETED: "#15803D",
-  PROCESSING: "#0F766E",
+  PROCESSING: "#438D93",
   PENDING: "#64748B",
   FAILED: "#DC2626",
 };
@@ -61,16 +76,60 @@ const AdminDashboard = () => {
   if (loading) return <PageLoader label="Loading platform telemetry..." />;
 
   const statCards = [
-    { label: "Total Users", value: stats?.totalUsers ?? 0 },
-    { label: "Individual Users", value: stats?.individualUsers ?? 0 },
-    { label: "Business Users", value: stats?.businessUsers ?? 0 },
-    { label: "Total Properties", value: stats?.totalProperties ?? 0 },
-    { label: "Total Documents", value: stats?.totalDocuments ?? 0 },
-    { label: "Total Analyses", value: stats?.totalAnalyses ?? 0 },
-    { label: "Completed Analyses", value: stats?.completedAnalyses ?? 0 },
-    { label: "Processing / Pending", value: stats?.processingAnalyses ?? 0 },
-    { label: "Failed Analyses", value: stats?.failedAnalyses ?? 0 },
-    { label: "Total Findings", value: stats?.totalFindings ?? 0 },
+    {
+      label: "Total Users",
+      value: stats?.totalUsers ?? 0,
+      icon: Users,
+      accent: true,
+    },
+    {
+      label: "Individual Users",
+      value: stats?.individualUsers ?? 0,
+      icon: UserIcon,
+    },
+    {
+      label: "Business Users",
+      value: stats?.businessUsers ?? 0,
+      icon: Briefcase,
+    },
+    {
+      label: "Total Properties",
+      value: stats?.totalProperties ?? 0,
+      icon: Building2,
+    },
+    {
+      label: "Total Documents",
+      value: stats?.totalDocuments ?? 0,
+      icon: FileText,
+    },
+    {
+      label: "Total Analyses",
+      value: stats?.totalAnalyses ?? 0,
+      icon: Cpu,
+    },
+    {
+      label: "Completed Analyses",
+      value: stats?.completedAnalyses ?? 0,
+      icon: CheckCircle2,
+      tone: "text-[#15803D] bg-[#F0FDF4]",
+    },
+    {
+      label: "Processing / Pending",
+      value: stats?.processingAnalyses ?? 0,
+      icon: Clock,
+      tone: "text-[#B45309] bg-[#FFFBEB]",
+    },
+    {
+      label: "Failed Analyses",
+      value: stats?.failedAnalyses ?? 0,
+      icon: XCircle,
+      tone: "text-[#DC2626] bg-[#FEF2F2]",
+    },
+    {
+      label: "Total Findings",
+      value: stats?.totalFindings ?? 0,
+      icon: AlertTriangle,
+    },
   ];
 
   const analysisOutcomeItems = (charts?.analysisOutcomeDistribution || []).map(
@@ -90,94 +149,144 @@ const AdminDashboard = () => {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 pb-6">
+      {/* Header Band */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#438D93]">
+            Platform Telemetry
+          </p>
+          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+            Admin <span className="text-[#438D93]">Overview.</span>
+          </h2>
+          <p className="mt-1 text-sm text-[#555555]">
+            Live user registrations, document processing, risk flags, and audit
+            activity.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/admin/cms"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E6DFD5] bg-white px-4 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]"
+          >
+            <Globe size={14} className="text-[#438D93]" />
+            <span>Website CMS</span>
+          </Link>
+          <Link
+            to="/admin/system"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#111111] px-5 text-xs font-medium text-white transition-colors hover:bg-[#2A2A2A]"
+          >
+            <Activity size={14} />
+            <span>System & Backups</span>
+          </Link>
+        </div>
+      </div>
+
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-5 py-3.5 text-xs font-medium text-[#DC2626]">
           {error}
         </div>
       )}
 
       {/* 10 Statistic Cards */}
-      <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
-        {statCards.map((card) => (
-          <div
-            key={card.label}
-            className="rounded-lg border border-[#E5E7EB] bg-white p-4"
-          >
-            <span className="block text-xs font-medium text-[#64748B]">
-              {card.label}
-            </span>
-            <span className="mt-1.5 block text-2xl font-bold text-[#0F172A] tabular-nums">
-              {card.value}
-            </span>
-          </div>
-        ))}
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+        {statCards.map((card) => {
+          const Icon = card.icon;
+          const iconClasses = card.accent
+            ? "bg-[#111111] text-white"
+            : card.tone || "bg-[#EAF4F4] text-[#438D93]";
+
+          return (
+            <div
+              key={card.label}
+              className="rounded-3xl border border-[#E6DFD5] bg-white p-5 transition-colors hover:border-[#D8D0C5]"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="text-xs font-semibold text-[#666666]">
+                  {card.label}
+                </span>
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${iconClasses}`}
+                >
+                  <Icon size={16} strokeWidth={1.8} />
+                </span>
+              </div>
+              <span className="mt-3 block text-3xl font-bold tracking-tight text-[#111111] tabular-nums">
+                {card.value}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Charts */}
-      <div className="grid gap-4 lg:grid-cols-3">
+      {/* Trend Charts */}
+      <div className="grid gap-5 lg:grid-cols-3">
         <TrendBarChart
           title="User Registration Trends"
           subtitle="Last 30 days"
           data={charts?.userTrends || []}
-          color="#0F766E"
+          color="#438D93"
         />
         <TrendBarChart
           title="Property Creation Trends"
           subtitle="Last 30 days"
           data={charts?.propertyTrends || []}
-          color="#1E3A5F"
+          color="#111111"
         />
         <TrendBarChart
           title="Document Upload Trends"
           subtitle="Last 30 days"
           data={charts?.documentTrends || []}
-          color="#334155"
+          color="#64748B"
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* Distribution Charts */}
+      <div className="grid gap-5 lg:grid-cols-2">
         <DistributionListChart
           title="Analysis Success vs. Failure"
+          subtitle="Pipeline outcome breakdown"
           items={analysisOutcomeItems}
         />
         <DistributionListChart
           title="Finding Severity Distribution"
+          subtitle="Flagged discrepancy levels"
           items={severityItems}
         />
       </div>
 
       {/* Recent Activity Grids */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* Recent Users */}
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+        <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#111111]">
               Recently Registered Users
             </h3>
             <Link
               to="/admin/users"
-              className="text-xs font-medium text-[#0F766E] hover:underline"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E6DFD5] bg-[#FAF7F2] px-3 py-1 text-[11px] font-semibold text-[#111111] hover:border-[#111111]"
             >
-              Manage →
+              Manage <ArrowRight size={11} />
             </Link>
           </div>
           {(recent?.recentUsers || []).length === 0 ? (
-            <p className="text-xs text-[#64748B]">No users found.</p>
+            <p className="text-xs text-[#666666]">No users found.</p>
           ) : (
-            <ul className="divide-y divide-[#F1F5F9] text-xs">
+            <ul className="divide-y divide-[#F0EAE2] text-xs">
               {recent.recentUsers.map((u) => (
                 <li
                   key={u._id}
-                  className="flex items-center justify-between gap-2 py-2.5"
+                  className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-[#0F172A]">
+                    <p className="truncate font-semibold text-[#111111]">
                       {u.name}
                     </p>
-                    <p className="truncate text-[#64748B]">{u.email}</p>
+                    <p className="truncate text-[#666666]">{u.email}</p>
                   </div>
-                  <span className="shrink-0 rounded border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#475569]">
+                  <span className="shrink-0 rounded-full border border-[#E6DFD5] bg-[#FAF7F2] px-2.5 py-0.5 text-[10px] font-semibold text-[#444444]">
                     {u.accountType}
                   </span>
                 </li>
@@ -187,37 +296,37 @@ const AdminDashboard = () => {
         </div>
 
         {/* Recent Properties */}
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+        <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#111111]">
               Recently Added Properties
             </h3>
             <Link
               to="/admin/properties"
-              className="text-xs font-medium text-[#0F766E] hover:underline"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E6DFD5] bg-[#FAF7F2] px-3 py-1 text-[11px] font-semibold text-[#111111] hover:border-[#111111]"
             >
-              View all →
+              View all <ArrowRight size={11} />
             </Link>
           </div>
           {(recent?.recentProperties || []).length === 0 ? (
-            <p className="text-xs text-[#64748B]">No properties found.</p>
+            <p className="text-xs text-[#666666]">No properties found.</p>
           ) : (
-            <ul className="divide-y divide-[#F1F5F9] text-xs">
+            <ul className="divide-y divide-[#F0EAE2] text-xs">
               {recent.recentProperties.map((p) => (
                 <li
                   key={p._id}
-                  className="flex items-center justify-between gap-2 py-2.5"
+                  className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-[#0F172A]">
+                    <p className="truncate font-semibold text-[#111111]">
                       {p.propertyName}
                     </p>
-                    <p className="truncate text-[#64748B]">
+                    <p className="truncate text-[#666666]">
                       {p.district}, {p.state} • {p.userId?.email}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 rounded border px-2 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${getStatusBadgeClasses(
                       p.status
                     )}`}
                   >
@@ -230,38 +339,38 @@ const AdminDashboard = () => {
         </div>
 
         {/* Recent Documents */}
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+        <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#111111]">
               Recent Document Uploads
             </h3>
             <Link
               to="/admin/documents"
-              className="text-xs font-medium text-[#0F766E] hover:underline"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E6DFD5] bg-[#FAF7F2] px-3 py-1 text-[11px] font-semibold text-[#111111] hover:border-[#111111]"
             >
-              Monitor →
+              Monitor <ArrowRight size={11} />
             </Link>
           </div>
           {(recent?.recentDocuments || []).length === 0 ? (
-            <p className="text-xs text-[#64748B]">No documents found.</p>
+            <p className="text-xs text-[#666666]">No documents found.</p>
           ) : (
-            <ul className="divide-y divide-[#F1F5F9] text-xs">
+            <ul className="divide-y divide-[#F0EAE2] text-xs">
               {recent.recentDocuments.map((d) => (
                 <li
                   key={d._id}
-                  className="flex items-center justify-between gap-2 py-2.5"
+                  className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-[#0F172A]">
+                    <p className="truncate font-semibold text-[#111111]">
                       {d.documentName}
                     </p>
-                    <p className="truncate text-[#64748B]">
+                    <p className="truncate text-[#666666]">
                       {d.propertyId?.propertyName || "Property"} • OCR{" "}
                       {d.ocrStatus}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 rounded border px-2 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${getStatusBadgeClasses(
                       d.processingStatus
                     )}`}
                   >
@@ -274,37 +383,37 @@ const AdminDashboard = () => {
         </div>
 
         {/* Recent Analyses */}
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+        <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-[#111111]">
               Recent Analyses
             </h3>
             <Link
               to="/admin/analyses"
-              className="text-xs font-medium text-[#0F766E] hover:underline"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E6DFD5] bg-[#FAF7F2] px-3 py-1 text-[11px] font-semibold text-[#111111] hover:border-[#111111]"
             >
-              Monitor →
+              Monitor <ArrowRight size={11} />
             </Link>
           </div>
           {(recent?.recentAnalyses || []).length === 0 ? (
-            <p className="text-xs text-[#64748B]">No analyses found.</p>
+            <p className="text-xs text-[#666666]">No analyses found.</p>
           ) : (
-            <ul className="divide-y divide-[#F1F5F9] text-xs">
+            <ul className="divide-y divide-[#F0EAE2] text-xs">
               {recent.recentAnalyses.map((a) => (
                 <li
                   key={a._id}
-                  className="flex items-center justify-between gap-2 py-2.5"
+                  className="flex items-center justify-between gap-2 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="font-mono-id truncate font-medium text-[#0F172A]">
+                    <p className="font-mono-id truncate font-semibold text-[#111111]">
                       {a.analysisNumber}
                     </p>
-                    <p className="truncate text-[#64748B]">
+                    <p className="truncate text-[#666666]">
                       {a.propertyId?.propertyName || "Property"}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 rounded border px-2 py-0.5 text-[10px] font-semibold tabular-nums ${
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tabular-nums ${
                       a.riskLevel
                         ? getRiskBadgeClasses(a.riskLevel)
                         : getStatusBadgeClasses(a.analysisStatus)
@@ -322,57 +431,65 @@ const AdminDashboard = () => {
       </div>
 
       {/* Recent Admin Activity Logs */}
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[#0F172A]">
-            Recent System & Admin Activity
-          </h3>
+      <div className="overflow-hidden rounded-3xl border border-[#E6DFD5] bg-white">
+        <div className="flex items-center justify-between px-6 py-5">
+          <div>
+            <h3 className="text-sm font-bold text-[#111111]">
+              Recent System & Admin Activity
+            </h3>
+            <p className="text-xs text-[#666666]">
+              Latest auditable administrative events across the platform.
+            </p>
+          </div>
           <Link
             to="/admin/activity-logs"
-            className="text-xs font-medium text-[#0F766E] hover:underline"
+            className="inline-flex items-center gap-1 rounded-full border border-[#E6DFD5] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-semibold text-[#111111] hover:border-[#111111]"
           >
-            Full audit log →
+            Full audit log <ArrowRight size={12} />
           </Link>
         </div>
 
         {(recent?.recentAdminLogs || []).length === 0 ? (
-          <p className="text-xs text-[#64748B]">
+          <p className="px-6 pb-6 text-xs text-[#666666]">
             No administrative actions recorded yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-              <thead className="bg-[#F8FAFC] text-[#64748B]">
+            <table className="min-w-full divide-y divide-[#F0EAE2] text-left text-xs">
+              <thead className="bg-[#FAF7F2] text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                 <tr>
-                  <th className="px-3 py-2">Admin</th>
-                  <th className="px-3 py-2">Action</th>
-                  <th className="px-3 py-2">Target</th>
-                  <th className="px-3 py-2">Outcome</th>
-                  <th className="px-3 py-2">Time</th>
+                  <th className="px-6 py-3">Admin</th>
+                  <th className="px-4 py-3">Action</th>
+                  <th className="px-4 py-3">Target</th>
+                  <th className="px-4 py-3">Outcome</th>
+                  <th className="px-6 py-3">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB]">
+              <tbody className="divide-y divide-[#F0EAE2]">
                 {recent.recentAdminLogs.map((log) => (
-                  <tr key={log._id}>
-                    <td className="px-3 py-2 font-medium text-[#0F172A]">
+                  <tr
+                    key={log._id}
+                    className="transition-colors hover:bg-[#FAF7F2]/60"
+                  >
+                    <td className="px-6 py-3.5 font-semibold text-[#111111]">
                       {log.adminId?.name || "Admin"}
                     </td>
-                    <td className="font-mono-id px-3 py-2 text-[#334155]">
+                    <td className="font-mono-id px-4 py-3.5 text-[#333333]">
                       {log.actionType}
                     </td>
-                    <td className="px-3 py-2 text-[#475569]">
+                    <td className="px-4 py-3.5 text-[#555555]">
                       {log.targetType}
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="px-4 py-3.5">
                       <span
-                        className={`rounded border px-2 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
+                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${getStatusBadgeClasses(
                           log.outcome === "SUCCESS" ? "COMPLETED" : "FAILED"
                         )}`}
                       >
                         {log.outcome}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-[#64748B] tabular-nums">
+                    <td className="px-6 py-3.5 text-[#666666] tabular-nums">
                       {formatDateTime(log.createdAt)}
                     </td>
                   </tr>
