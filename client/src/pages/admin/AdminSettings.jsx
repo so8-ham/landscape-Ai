@@ -81,22 +81,22 @@ const AdminSettings = () => {
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Admin Profile & Security */}
       <div className="space-y-6">
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-          <h3 className="text-sm font-semibold text-[#0F172A]">
+        <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+          <h3 className="text-sm font-semibold text-[#111111]">
             Administrator Profile
           </h3>
           <dl className="mt-3 space-y-2 text-xs">
             <div className="flex justify-between">
-              <dt className="text-[#64748B]">Name</dt>
-              <dd className="font-medium text-[#0F172A]">{admin?.name}</dd>
+              <dt className="text-[#666666]">Name</dt>
+              <dd className="font-medium text-[#111111]">{admin?.name}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-[#64748B]">Email</dt>
-              <dd className="font-medium text-[#0F172A]">{admin?.email}</dd>
+              <dt className="text-[#666666]">Email</dt>
+              <dd className="font-medium text-[#111111]">{admin?.email}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-[#64748B]">Role</dt>
-              <dd className="font-mono-id font-semibold text-[#0F766E]">
+              <dt className="text-[#666666]">Role</dt>
+              <dd className="font-mono-id font-semibold text-[#438D93]">
                 {admin?.role}
               </dd>
             </div>
@@ -105,13 +105,13 @@ const AdminSettings = () => {
 
         <form
           onSubmit={handleChangePassword}
-          className="space-y-3.5 rounded-lg border border-[#E5E7EB] bg-white p-5"
+          className="space-y-3.5 rounded-3xl border border-[#E6DFD5] bg-white p-5"
         >
-          <h3 className="text-sm font-semibold text-[#0F172A]">
+          <h3 className="text-sm font-semibold text-[#111111]">
             Change Admin Password
           </h3>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Current Password
             </label>
             <input
@@ -124,11 +124,11 @@ const AdminSettings = () => {
                   currentPassword: e.target.value,
                 }))
               }
-              className="min-h-[38px] w-full rounded-md border border-[#D1D5DB] px-3 text-xs"
+              className="min-h-[38px] w-full rounded-xl border border-[#D8D0C5] px-3 text-xs"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               New Password
             </label>
             <input
@@ -139,13 +139,13 @@ const AdminSettings = () => {
               onChange={(e) =>
                 setPasswordForm((p) => ({ ...p, newPassword: e.target.value }))
               }
-              className="min-h-[38px] w-full rounded-md border border-[#D1D5DB] px-3 text-xs"
+              className="min-h-[38px] w-full rounded-xl border border-[#D8D0C5] px-3 text-xs"
             />
           </div>
           <button
             type="submit"
             disabled={savingPassword}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-medium text-white hover:bg-[#2A2A2A] disabled:opacity-60"
           >
             {savingPassword && <InlineSpinner size={13} />}
             <span>Update Password</span>
@@ -157,20 +157,20 @@ const AdminSettings = () => {
       {settings && (
         <form
           onSubmit={handleSaveSettings}
-          className="space-y-4 rounded-lg border border-[#E5E7EB] bg-white p-5"
+          className="space-y-4 rounded-3xl border border-[#E6DFD5] bg-white p-5"
         >
           <div>
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+            <h3 className="text-sm font-semibold text-[#111111]">
               Application Configuration
             </h3>
-            <p className="mt-0.5 text-xs text-[#64748B]">
+            <p className="mt-0.5 text-xs text-[#666666]">
               Non-sensitive runtime preferences (secrets remain protected on
               the server).
             </p>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Maximum Upload Size (MB)
             </label>
             <input
@@ -181,12 +181,12 @@ const AdminSettings = () => {
               onChange={(e) =>
                 setSettings((p) => ({ ...p, maxFileSizeMb: e.target.value }))
               }
-              className="min-h-[38px] w-full rounded-md border border-[#D1D5DB] px-3 text-xs tabular-nums"
+              className="min-h-[38px] w-full rounded-xl border border-[#D8D0C5] px-3 text-xs tabular-nums"
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-3.5 py-2.5">
-            <span className="text-xs font-medium text-[#334155]">
+          <div className="flex items-center justify-between rounded-2xl border border-[#E6DFD5] bg-[#FAF7F2] px-3.5 py-2.5">
+            <span className="text-xs font-medium text-[#333333]">
               Allow Public Registrations
             </span>
             <input
@@ -198,12 +198,12 @@ const AdminSettings = () => {
                   allowRegistrations: e.target.checked,
                 }))
               }
-              className="h-4 w-4 rounded border-[#D1D5DB] text-[#0F766E]"
+              className="h-4 w-4 rounded border-[#D8D0C5] text-[#438D93]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Maintenance Notice
             </label>
             <input
@@ -217,26 +217,26 @@ const AdminSettings = () => {
                 }))
               }
               placeholder="Optional banner notice for users"
-              className="min-h-[38px] w-full rounded-md border border-[#D1D5DB] px-3 text-xs"
+              className="min-h-[38px] w-full rounded-xl border border-[#D8D0C5] px-3 text-xs"
             />
           </div>
 
-          <div className="space-y-1.5 border-t border-[#E5E7EB] pt-3 text-xs text-[#64748B]">
+          <div className="space-y-1.5 border-t border-[#E6DFD5] pt-3 text-xs text-[#666666]">
             <p>
               Supported MIME Types:{" "}
-              <span className="font-mono-id text-[#0F172A]">
+              <span className="font-mono-id text-[#111111]">
                 {(settings.supportedFileTypes || []).join(", ")}
               </span>
             </p>
             <p>
               AI Engine:{" "}
-              <span className="font-mono-id text-[#0F172A]">
+              <span className="font-mono-id text-[#111111]">
                 {settings.aiProvider} ({settings.aiModel})
               </span>
             </p>
             <p>
               Environment:{" "}
-              <span className="font-mono-id text-[#0F172A]">
+              <span className="font-mono-id text-[#111111]">
                 {settings.environment}
               </span>
             </p>
@@ -245,7 +245,7 @@ const AdminSettings = () => {
           <button
             type="submit"
             disabled={savingSettings}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-medium text-white hover:bg-[#2A2A2A] disabled:opacity-60"
           >
             {savingSettings && <InlineSpinner size={13} />}
             <span>Save Settings</span>

@@ -104,12 +104,12 @@ const AdminDocuments = () => {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 rounded-lg border border-[#E5E7EB] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-3xl border border-[#E6DFD5] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search
             size={15}
             strokeWidth={1.6}
-            className="pointer-events-none absolute left-3 top-3 text-[#94A3B8]"
+            className="pointer-events-none absolute left-3 top-3 text-[#9A9287]"
           />
           <input
             type="text"
@@ -118,7 +118,7 @@ const AdminDocuments = () => {
               setFilters((p) => ({ ...p, search: e.target.value, page: 1 }))
             }
             placeholder="Search document name..."
-            className="min-h-[38px] w-full rounded-md border border-[#D1D5DB] py-1.5 pl-9 pr-3 text-xs focus:border-[#0F766E] focus:outline-none"
+            className="min-h-[38px] w-full rounded-xl border border-[#D8D0C5] py-1.5 pl-9 pr-3 text-xs focus:border-[#438D93] focus:outline-none"
           />
         </div>
 
@@ -127,7 +127,7 @@ const AdminDocuments = () => {
           onChange={(e) =>
             setFilters((p) => ({ ...p, documentType: e.target.value, page: 1 }))
           }
-          className="min-h-[38px] rounded-md border border-[#D1D5DB] bg-white px-3 text-xs"
+          className="min-h-[38px] rounded-xl border border-[#D8D0C5] bg-white px-3 text-xs"
         >
           <option value="">All Document Types</option>
           {DOCUMENT_TYPE_OPTIONS.map((o) => (
@@ -146,7 +146,7 @@ const AdminDocuments = () => {
               page: 1,
             }))
           }
-          className="min-h-[38px] rounded-md border border-[#D1D5DB] bg-white px-3 text-xs"
+          className="min-h-[38px] rounded-xl border border-[#D8D0C5] bg-white px-3 text-xs"
         >
           <option value="">All Processing Statuses</option>
           <option value="UPLOADED">UPLOADED</option>
@@ -160,7 +160,7 @@ const AdminDocuments = () => {
           onChange={(e) =>
             setFilters((p) => ({ ...p, ocrStatus: e.target.value, page: 1 }))
           }
-          className="min-h-[38px] rounded-md border border-[#D1D5DB] bg-white px-3 text-xs"
+          className="min-h-[38px] rounded-xl border border-[#D8D0C5] bg-white px-3 text-xs"
         >
           <option value="">All OCR Statuses</option>
           <option value="PENDING">PENDING</option>
@@ -171,7 +171,7 @@ const AdminDocuments = () => {
       </div>
 
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#DC2626]">
           {error}
         </div>
       )}
@@ -179,14 +179,14 @@ const AdminDocuments = () => {
       {loading ? (
         <TableSkeleton rows={6} />
       ) : documents.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#D1D5DB] bg-white p-10 text-center text-xs text-[#64748B]">
+        <div className="rounded-3xl border border-dashed border-[#D8D0C5] bg-white p-10 text-center text-xs text-[#666666]">
           No documents found.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+        <div className="overflow-hidden rounded-3xl border border-[#E6DFD5] bg-white">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-              <thead className="bg-[#F8FAFC] font-medium text-[#64748B]">
+            <table className="min-w-full divide-y divide-[#F0EAE2] text-left text-xs">
+              <thead className="bg-[#FAF7F2] font-medium text-[#666666]">
                 <tr>
                   <th className="px-4 py-3">Document</th>
                   <th className="px-4 py-3">Property / User</th>
@@ -197,7 +197,7 @@ const AdminDocuments = () => {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB]">
+              <tbody className="divide-y divide-[#F0EAE2]">
                 {documents.map((d) => {
                   const isBusy = busyId === d._id;
                   const canRetry =
@@ -205,27 +205,27 @@ const AdminDocuments = () => {
                     d.processingStatus === "FAILED" ||
                     d.processingStatus === "UPLOADED";
                   return (
-                    <tr key={d._id} className="hover:bg-[#F8FAFC]">
+                    <tr key={d._id} className="hover:bg-[#FAF7F2]">
                       <td className="px-4 py-3">
-                        <p className="max-w-[200px] truncate font-medium text-[#0F172A]">
+                        <p className="max-w-[200px] truncate font-medium text-[#111111]">
                           {d.documentName}
                         </p>
-                        <p className="text-[11px] text-[#64748B] tabular-nums">
+                        <p className="text-[11px] text-[#666666] tabular-nums">
                           {d.mimeType} • {formatFileSize(d.fileSize)}
                         </p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#334155]">
+                        <p className="font-medium text-[#333333]">
                           {d.propertyId?.propertyName || "—"}
                         </p>
-                        <p className="text-[#64748B]">{d.userId?.email}</p>
+                        <p className="text-[#666666]">{d.userId?.email}</p>
                       </td>
-                      <td className="px-4 py-3 text-[#334155]">
+                      <td className="px-4 py-3 text-[#333333]">
                         {formatDocumentType(d.documentType)}
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`rounded border px-2 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
+                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
                             d.ocrStatus
                           )}`}
                         >
@@ -234,14 +234,14 @@ const AdminDocuments = () => {
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`rounded border px-2 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
+                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${getStatusBadgeClasses(
                             d.processingStatus
                           )}`}
                         >
                           {d.processingStatus}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-[#64748B] tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-[#666666] tabular-nums">
                         {formatDate(d.uploadedAt || d.createdAt)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right">
@@ -251,7 +251,7 @@ const AdminDocuments = () => {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleRetry(d._id)}
-                              className="inline-flex items-center gap-1 rounded border border-[#0F766E] bg-[#F0FDFA] px-2 py-1 text-[11px] font-medium text-[#0F766E] hover:bg-[#CCFBF1] disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded border border-[#438D93] bg-[#EAF4F4] px-2 py-1 text-[11px] font-medium text-[#438D93] hover:bg-[#CCFBF1] disabled:opacity-50"
                             >
                               {isBusy ? (
                                 <InlineSpinner size={12} />
@@ -266,7 +266,7 @@ const AdminDocuments = () => {
                             disabled={isBusy}
                             onClick={() => handleDownload(d._id)}
                             title="Authorized signed download"
-                            className="rounded border border-[#E5E7EB] p-1.5 text-[#475569] hover:bg-[#F1F5F9]"
+                            className="rounded border border-[#E6DFD5] p-1.5 text-[#555555] hover:bg-[#FAF7F2]"
                           >
                             <Download size={14} strokeWidth={1.5} />
                           </button>
@@ -278,7 +278,7 @@ const AdminDocuments = () => {
                               setDeleteTarget(d);
                             }}
                             title="Remove invalid/abusive upload"
-                            className="rounded border border-[#E5E7EB] p-1.5 text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                            className="rounded border border-[#E6DFD5] p-1.5 text-[#666666] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                           >
                             <Trash2 size={14} strokeWidth={1.5} />
                           </button>
@@ -313,7 +313,7 @@ const AdminDocuments = () => {
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Reason (e.g., invalid or abusive upload)"
-          className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+          className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
         />
       </ConfirmDialog>
 

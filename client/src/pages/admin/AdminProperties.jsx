@@ -84,12 +84,12 @@ const AdminProperties = () => {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 rounded-lg border border-[#E5E7EB] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-3xl border border-[#E6DFD5] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search
             size={15}
             strokeWidth={1.6}
-            className="pointer-events-none absolute left-3 top-3 text-[#94A3B8]"
+            className="pointer-events-none absolute left-3 top-3 text-[#9A9287]"
           />
           <input
             type="text"
@@ -98,7 +98,7 @@ const AdminProperties = () => {
               setFilters((p) => ({ ...p, search: e.target.value, page: 1 }))
             }
             placeholder="Search name or location..."
-            className="min-h-[38px] w-full rounded-md border border-[#D1D5DB] py-1.5 pl-9 pr-3 text-xs focus:border-[#0F766E] focus:outline-none"
+            className="min-h-[38px] w-full rounded-xl border border-[#D8D0C5] py-1.5 pl-9 pr-3 text-xs focus:border-[#438D93] focus:outline-none"
           />
         </div>
         <input
@@ -108,7 +108,7 @@ const AdminProperties = () => {
             setFilters((p) => ({ ...p, state: e.target.value, page: 1 }))
           }
           placeholder="State"
-          className="min-h-[38px] rounded-md border border-[#D1D5DB] px-3 text-xs focus:border-[#0F766E] focus:outline-none"
+          className="min-h-[38px] rounded-xl border border-[#D8D0C5] px-3 text-xs focus:border-[#438D93] focus:outline-none"
         />
         <input
           type="text"
@@ -117,14 +117,14 @@ const AdminProperties = () => {
             setFilters((p) => ({ ...p, district: e.target.value, page: 1 }))
           }
           placeholder="District"
-          className="min-h-[38px] rounded-md border border-[#D1D5DB] px-3 text-xs focus:border-[#0F766E] focus:outline-none"
+          className="min-h-[38px] rounded-xl border border-[#D8D0C5] px-3 text-xs focus:border-[#438D93] focus:outline-none"
         />
         <select
           value={filters.status}
           onChange={(e) =>
             setFilters((p) => ({ ...p, status: e.target.value, page: 1 }))
           }
-          className="min-h-[38px] rounded-md border border-[#D1D5DB] bg-white px-3 text-xs focus:border-[#0F766E] focus:outline-none"
+          className="min-h-[38px] rounded-xl border border-[#D8D0C5] bg-white px-3 text-xs focus:border-[#438D93] focus:outline-none"
         >
           <option value="">All Statuses</option>
           {PROPERTY_STATUSES.map((s) => (
@@ -136,7 +136,7 @@ const AdminProperties = () => {
       </div>
 
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#DC2626]">
           {error}
         </div>
       )}
@@ -144,14 +144,14 @@ const AdminProperties = () => {
       {loading ? (
         <TableSkeleton rows={6} />
       ) : properties.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#D1D5DB] bg-white p-10 text-center text-xs text-[#64748B]">
+        <div className="rounded-3xl border border-dashed border-[#D8D0C5] bg-white p-10 text-center text-xs text-[#666666]">
           No properties found.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+        <div className="overflow-hidden rounded-3xl border border-[#E6DFD5] bg-white">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-              <thead className="bg-[#F8FAFC] font-medium text-[#64748B]">
+            <table className="min-w-full divide-y divide-[#F0EAE2] text-left text-xs">
+              <thead className="bg-[#FAF7F2] font-medium text-[#666666]">
                 <tr>
                   <th className="px-4 py-3">Property</th>
                   <th className="px-4 py-3">Owner Account</th>
@@ -163,27 +163,27 @@ const AdminProperties = () => {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB]">
+              <tbody className="divide-y divide-[#F0EAE2]">
                 {properties.map((p) => (
-                  <tr key={p._id} className="hover:bg-[#F8FAFC]">
+                  <tr key={p._id} className="hover:bg-[#FAF7F2]">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-[#0F172A]">
+                      <p className="font-medium text-[#111111]">
                         {p.propertyName}
                       </p>
-                      <p className="text-[#64748B]">{p.propertyType}</p>
+                      <p className="text-[#666666]">{p.propertyType}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-[#334155]">
+                      <p className="font-medium text-[#333333]">
                         {p.userId?.name || "—"}
                       </p>
-                      <p className="text-[#64748B]">{p.userId?.email}</p>
+                      <p className="text-[#666666]">{p.userId?.email}</p>
                     </td>
-                    <td className="px-4 py-3 text-[#475569]">
+                    <td className="px-4 py-3 text-[#555555]">
                       {[p.city, p.district, p.state].filter(Boolean).join(", ")}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                           p.status
                         )}`}
                       >
@@ -196,7 +196,7 @@ const AdminProperties = () => {
                     <td className="px-4 py-3">
                       {p.latestAnalysisId ? (
                         <span
-                          className={`rounded border px-2 py-0.5 text-[10px] font-semibold tabular-nums ${
+                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tabular-nums ${
                             p.latestAnalysisId.riskLevel
                               ? getRiskBadgeClasses(p.latestAnalysisId.riskLevel)
                               : getStatusBadgeClasses(
@@ -209,10 +209,10 @@ const AdminProperties = () => {
                             : p.latestAnalysisId.analysisStatus}
                         </span>
                       ) : (
-                        <span className="text-[#94A3B8]">None</span>
+                        <span className="text-[#9A9287]">None</span>
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-[#64748B] tabular-nums">
+                    <td className="whitespace-nowrap px-4 py-3 text-[#666666] tabular-nums">
                       {formatDate(p.createdAt)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
@@ -220,7 +220,7 @@ const AdminProperties = () => {
                         <button
                           type="button"
                           onClick={() => handleInspect(p._id)}
-                          className="rounded border border-[#E5E7EB] p-1.5 text-[#475569] hover:bg-[#F1F5F9]"
+                          className="rounded border border-[#E6DFD5] p-1.5 text-[#555555] hover:bg-[#FAF7F2]"
                         >
                           <Eye size={14} strokeWidth={1.5} />
                         </button>
@@ -232,7 +232,7 @@ const AdminProperties = () => {
                               setArchiveTarget(p);
                             }}
                             title="Archive property"
-                            className="rounded border border-[#E5E7EB] p-1.5 text-[#64748B] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                            className="rounded border border-[#E6DFD5] p-1.5 text-[#666666] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                           >
                             <Archive size={14} strokeWidth={1.5} />
                           </button>
@@ -254,15 +254,15 @@ const AdminProperties = () => {
 
       {detailModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-4">
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-              <h3 className="text-sm font-semibold text-[#0F172A]">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E6DFD5] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#E6DFD5] pb-3">
+              <h3 className="text-sm font-semibold text-[#111111]">
                 {detailModal.property.propertyName}
               </h3>
               <button
                 type="button"
                 onClick={() => setDetailModal(null)}
-                className="rounded p-1 text-[#64748B] hover:bg-[#F1F5F9]"
+                className="rounded p-1 text-[#666666] hover:bg-[#FAF7F2]"
               >
                 <X size={16} />
               </button>
@@ -270,30 +270,30 @@ const AdminProperties = () => {
             <div className="mt-4 space-y-4 text-xs">
               <div className="grid gap-2 sm:grid-cols-2">
                 <div>
-                  <span className="text-[#64748B]">Owner Account:</span>{" "}
+                  <span className="text-[#666666]">Owner Account:</span>{" "}
                   {detailModal.property.userId?.email}
                 </div>
                 <div>
-                  <span className="text-[#64748B]">Type:</span>{" "}
+                  <span className="text-[#666666]">Type:</span>{" "}
                   {detailModal.property.propertyType}
                 </div>
                 <div className="sm:col-span-2">
-                  <span className="text-[#64748B]">Address:</span>{" "}
+                  <span className="text-[#666666]">Address:</span>{" "}
                   {detailModal.property.fullAddress}
                 </div>
               </div>
               <div>
-                <h4 className="mb-1.5 font-semibold text-[#0F172A]">
+                <h4 className="mb-1.5 font-semibold text-[#111111]">
                   Documents ({detailModal.documents.length})
                 </h4>
-                <ul className="divide-y divide-[#F1F5F9] rounded border border-[#E5E7EB]">
+                <ul className="divide-y divide-[#F0EAE2] rounded border border-[#E6DFD5]">
                   {detailModal.documents.map((d) => (
                     <li
                       key={d._id}
                       className="flex justify-between px-3 py-2"
                     >
                       <span>{d.documentName}</span>
-                      <span className="text-[#64748B]">{d.processingStatus}</span>
+                      <span className="text-[#666666]">{d.processingStatus}</span>
                     </li>
                   ))}
                 </ul>
@@ -318,7 +318,7 @@ const AdminProperties = () => {
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Reason for administrative archival"
-          className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+          className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
         />
       </ConfirmDialog>
 

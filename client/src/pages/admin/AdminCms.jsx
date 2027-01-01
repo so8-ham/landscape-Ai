@@ -177,17 +177,17 @@ const AdminCms = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg font-bold text-[#0F172A]">
+        <h2 className="text-lg font-bold text-[#111111]">
           Dynamic Website CMS
         </h2>
-        <p className="text-xs text-[#64748B]">
+        <p className="text-xs text-[#666666]">
           Manage all 10 public website pages, blog posts, job openings,
           applications, and enquiries. Saved changes reflect live immediately.
         </p>
       </div>
 
       {/* Horizontal Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#E5E7EB] pb-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#E6DFD5] pb-3">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -199,8 +199,8 @@ const AdminCms = () => {
             }}
             className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === t.id
-                ? "border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]"
-                : "border-[#E5E7EB] bg-white text-[#475569] hover:bg-[#F8FAFC]"
+                ? "border-[#438D93] bg-[#EAF4F4] text-[#438D93]"
+                : "border-[#E6DFD5] bg-white text-[#555555] hover:bg-[#FAF7F2]"
             }`}
           >
             {t.label}
@@ -209,22 +209,22 @@ const AdminCms = () => {
       </div>
 
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs text-[#DC2626]">
           {error}
         </div>
       )}
       {message && (
-        <div className="rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-xs text-[#15803D]">
+        <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-xs text-[#15803D]">
           {message}
         </div>
       )}
 
       {/* HOME TAB */}
       {tab === "home" && (
-        <div className="space-y-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
+        <div className="space-y-4 rounded-3xl border border-[#E6DFD5] bg-white p-5">
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#334155]">
+              <label className="mb-1 block text-xs font-medium text-[#333333]">
                 Hero Badge
               </label>
               <input
@@ -235,11 +235,11 @@ const AdminCms = () => {
                     home: { ...content.home, heroBadge: e.target.value },
                   })
                 }
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#334155]">
+              <label className="mb-1 block text-xs font-medium text-[#333333]">
                 Hero Image URL (optional)
               </label>
               <input
@@ -251,13 +251,13 @@ const AdminCms = () => {
                   })
                 }
                 placeholder="https://..."
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Hero Headline
             </label>
             <input
@@ -268,12 +268,12 @@ const AdminCms = () => {
                   home: { ...content.home, heroTitle: e.target.value },
                 })
               }
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Hero Subtitle
             </label>
             <textarea
@@ -285,13 +285,13 @@ const AdminCms = () => {
                   home: { ...content.home, heroSubtitle: e.target.value },
                 })
               }
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#334155]">
+              <label className="mb-1 block text-xs font-medium text-[#333333]">
                 Vision Title
               </label>
               <input
@@ -302,11 +302,11 @@ const AdminCms = () => {
                     home: { ...content.home, visionTitle: e.target.value },
                   })
                 }
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#334155]">
+              <label className="mb-1 block text-xs font-medium text-[#333333]">
                 Vision Description
               </label>
               <input
@@ -317,7 +317,7 @@ const AdminCms = () => {
                     home: { ...content.home, visionText: e.target.value },
                   })
                 }
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
           </div>
@@ -326,7 +326,7 @@ const AdminCms = () => {
             type="button"
             disabled={saving}
             onClick={() => saveSection("home")}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2A2A2A]"
           >
             {saving ? <InlineSpinner size={14} /> : <Save size={14} />}
             <span>Save Home Page</span>
@@ -336,9 +336,9 @@ const AdminCms = () => {
 
       {/* ABOUT TAB */}
       {tab === "about" && (
-        <div className="space-y-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
+        <div className="space-y-4 rounded-3xl border border-[#E6DFD5] bg-white p-5">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Headline
             </label>
             <input
@@ -349,11 +349,11 @@ const AdminCms = () => {
                   about: { ...content.about, headline: e.target.value },
                 })
               }
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Background Story
             </label>
             <textarea
@@ -365,12 +365,12 @@ const AdminCms = () => {
                   about: { ...content.about, background: e.target.value },
                 })
               }
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#334155]">
+              <label className="mb-1 block text-xs font-medium text-[#333333]">
                 Mission
               </label>
               <textarea
@@ -382,11 +382,11 @@ const AdminCms = () => {
                     about: { ...content.about, mission: e.target.value },
                   })
                 }
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#334155]">
+              <label className="mb-1 block text-xs font-medium text-[#333333]">
                 Vision
               </label>
               <textarea
@@ -398,7 +398,7 @@ const AdminCms = () => {
                     about: { ...content.about, vision: e.target.value },
                   })
                 }
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
           </div>
@@ -406,7 +406,7 @@ const AdminCms = () => {
             type="button"
             disabled={saving}
             onClick={() => saveSection("about")}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2A2A2A]"
           >
             <Save size={14} />
             <span>Save About Page</span>
@@ -420,10 +420,10 @@ const AdminCms = () => {
           {(content.services || []).map((svc, idx) => (
             <div
               key={idx}
-              className="space-y-3 rounded-lg border border-[#E5E7EB] bg-white p-5"
+              className="space-y-3 rounded-3xl border border-[#E6DFD5] bg-white p-5"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#0F766E]">
+                <span className="text-xs font-semibold text-[#438D93]">
                   Package #{idx + 1}
                 </span>
                 <button
@@ -448,7 +448,7 @@ const AdminCms = () => {
                     setContent({ ...content, services: next });
                   }}
                   placeholder="Title"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
                 <input
                   value={svc.category}
@@ -458,7 +458,7 @@ const AdminCms = () => {
                     setContent({ ...content, services: next });
                   }}
                   placeholder="Category"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
                 <input
                   value={svc.priceLabel}
@@ -468,7 +468,7 @@ const AdminCms = () => {
                     setContent({ ...content, services: next });
                   }}
                   placeholder="e.g. ₹499 / 3 credits"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
               </div>
               <textarea
@@ -480,7 +480,7 @@ const AdminCms = () => {
                   setContent({ ...content, services: next });
                 }}
                 placeholder="Description"
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
           ))}
@@ -503,7 +503,7 @@ const AdminCms = () => {
                   ],
                 })
               }
-              className="inline-flex items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#334155]"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#D8D0C5] bg-white px-3 py-2 text-xs font-medium text-[#333333]"
             >
               <Plus size={14} /> Add Package
             </button>
@@ -511,7 +511,7 @@ const AdminCms = () => {
               type="button"
               disabled={saving}
               onClick={() => saveSection("services")}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
             >
               <Save size={14} /> Save Services
             </button>
@@ -524,9 +524,9 @@ const AdminCms = () => {
         <div className="space-y-5">
           <form
             onSubmit={handleCreatePost}
-            className="space-y-3 rounded-lg border border-[#E5E7EB] bg-white p-5"
+            className="space-y-3 rounded-3xl border border-[#E6DFD5] bg-white p-5"
           >
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+            <h3 className="text-sm font-semibold text-[#111111]">
               Publish New Article
             </h3>
             <div className="grid gap-3 md:grid-cols-2">
@@ -537,7 +537,7 @@ const AdminCms = () => {
                   setNewPost({ ...newPost, title: e.target.value })
                 }
                 placeholder="Article Title *"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
               <input
                 value={newPost.category}
@@ -545,7 +545,7 @@ const AdminCms = () => {
                   setNewPost({ ...newPost, category: e.target.value })
                 }
                 placeholder="Category"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
             <input
@@ -555,7 +555,7 @@ const AdminCms = () => {
                 setNewPost({ ...newPost, excerpt: e.target.value })
               }
               placeholder="Short summary / excerpt *"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
             <textarea
               required
@@ -565,12 +565,12 @@ const AdminCms = () => {
                 setNewPost({ ...newPost, content: e.target.value })
               }
               placeholder="Full article content *"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
             >
               <Plus size={14} /> Publish Article
             </button>
@@ -580,13 +580,13 @@ const AdminCms = () => {
             {posts.map((post) => (
               <div
                 key={post._id}
-                className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-3"
+                className="flex items-center justify-between rounded-3xl border border-[#E6DFD5] bg-white px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A]">
+                  <p className="text-sm font-semibold text-[#111111]">
                     {post.title}
                   </p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#666666]">
                     {post.category} • {formatDateTime(post.publishedAt)}
                   </p>
                 </div>
@@ -608,9 +608,9 @@ const AdminCms = () => {
         <div className="space-y-5">
           <form
             onSubmit={handleCreateJob}
-            className="space-y-3 rounded-lg border border-[#E5E7EB] bg-white p-5"
+            className="space-y-3 rounded-3xl border border-[#E6DFD5] bg-white p-5"
           >
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+            <h3 className="text-sm font-semibold text-[#111111]">
               Post New Job / Internship
             </h3>
             <div className="grid gap-3 md:grid-cols-3">
@@ -619,7 +619,7 @@ const AdminCms = () => {
                 value={newJob.title}
                 onChange={(e) => setNewJob({ ...newJob, title: e.target.value })}
                 placeholder="Role Title *"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
               <input
                 value={newJob.department}
@@ -627,12 +627,12 @@ const AdminCms = () => {
                   setNewJob({ ...newJob, department: e.target.value })
                 }
                 placeholder="Department"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
               <select
                 value={newJob.type}
                 onChange={(e) => setNewJob({ ...newJob, type: e.target.value })}
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               >
                 <option>Full-time</option>
                 <option>Internship</option>
@@ -646,7 +646,7 @@ const AdminCms = () => {
                 setNewJob({ ...newJob, location: e.target.value })
               }
               placeholder="Location"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
             <textarea
               required
@@ -656,7 +656,7 @@ const AdminCms = () => {
                 setNewJob({ ...newJob, description: e.target.value })
               }
               placeholder="Role Description *"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
             <textarea
               rows={2}
@@ -665,12 +665,12 @@ const AdminCms = () => {
                 setNewJob({ ...newJob, requirements: e.target.value })
               }
               placeholder="Requirements (one per line)"
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
             >
               <Plus size={14} /> Post Opening
             </button>
@@ -680,13 +680,13 @@ const AdminCms = () => {
             {jobs.map((job) => (
               <div
                 key={job._id}
-                className="flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-white px-4 py-3"
+                className="flex items-center justify-between rounded-3xl border border-[#E6DFD5] bg-white px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A]">
+                  <p className="text-sm font-semibold text-[#111111]">
                     {job.title}
                   </p>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#666666]">
                     {job.department} • {job.type} • {job.location}
                   </p>
                 </div>
@@ -707,23 +707,23 @@ const AdminCms = () => {
       {tab === "applications" && (
         <div className="space-y-3">
           {applications.length === 0 ? (
-            <p className="rounded-lg border border-[#E5E7EB] bg-white py-8 text-center text-xs text-[#64748B]">
+            <p className="rounded-3xl border border-[#E6DFD5] bg-white py-8 text-center text-xs text-[#666666]">
               No job applications submitted yet.
             </p>
           ) : (
             applications.map((app) => (
               <div
                 key={app._id}
-                className="flex flex-col justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white p-4 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 rounded-3xl border border-[#E6DFD5] bg-white p-4 sm:flex-row sm:items-center"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A]">
+                  <p className="text-sm font-semibold text-[#111111]">
                     {app.name}{" "}
-                    <span className="text-xs font-normal text-[#64748B]">
+                    <span className="text-xs font-normal text-[#666666]">
                       → {app.jobTitle}
                     </span>
                   </p>
-                  <p className="text-xs text-[#475569]">
+                  <p className="text-xs text-[#555555]">
                     {app.email} {app.phone ? `• ${app.phone}` : ""}
                   </p>
                   {app.resumeUrl && (
@@ -731,7 +731,7 @@ const AdminCms = () => {
                       href={app.resumeUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-medium text-[#0F766E] hover:underline"
+                      className="text-xs font-medium text-[#438D93] hover:underline"
                     >
                       View Resume / Profile →
                     </a>
@@ -767,21 +767,21 @@ const AdminCms = () => {
       {tab === "enquiries" && (
         <div className="space-y-3">
           {enquiries.length === 0 ? (
-            <p className="rounded-lg border border-[#E5E7EB] bg-white py-8 text-center text-xs text-[#64748B]">
+            <p className="rounded-3xl border border-[#E6DFD5] bg-white py-8 text-center text-xs text-[#666666]">
               No contact enquiries received yet.
             </p>
           ) : (
             enquiries.map((enq) => (
               <div
                 key={enq._id}
-                className="rounded-lg border border-[#E5E7EB] bg-white p-4"
+                className="rounded-3xl border border-[#E6DFD5] bg-white p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-[#0F172A]">
+                    <p className="text-sm font-semibold text-[#111111]">
                       {enq.subject}
                     </p>
-                    <p className="text-xs text-[#64748B]">
+                    <p className="text-xs text-[#666666]">
                       {enq.name} ({enq.email}) • {formatDateTime(enq.createdAt)}
                     </p>
                   </div>
@@ -805,7 +805,7 @@ const AdminCms = () => {
                     <option value="RESOLVED">RESOLVED</option>
                   </select>
                 </div>
-                <p className="mt-2 text-xs text-[#334155]">{enq.message}</p>
+                <p className="mt-2 text-xs text-[#333333]">{enq.message}</p>
               </div>
             ))
           )}
@@ -818,7 +818,7 @@ const AdminCms = () => {
           {(content.clients || []).map((c, idx) => (
             <div
               key={idx}
-              className="grid gap-3 rounded-lg border border-[#E5E7EB] bg-white p-4 md:grid-cols-4"
+              className="grid gap-3 rounded-3xl border border-[#E6DFD5] bg-white p-4 md:grid-cols-4"
             >
               <input
                 value={c.name}
@@ -828,7 +828,7 @@ const AdminCms = () => {
                   setContent({ ...content, clients: next });
                 }}
                 placeholder="Partner / Client Name"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
               <input
                 value={c.type}
@@ -838,7 +838,7 @@ const AdminCms = () => {
                   setContent({ ...content, clients: next });
                 }}
                 placeholder="Type (e.g. Partner)"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
               <input
                 value={c.description}
@@ -848,7 +848,7 @@ const AdminCms = () => {
                   setContent({ ...content, clients: next });
                 }}
                 placeholder="Short description"
-                className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
               <button
                 type="button"
@@ -876,14 +876,14 @@ const AdminCms = () => {
                   ],
                 })
               }
-              className="inline-flex items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#D8D0C5] bg-white px-3 py-2 text-xs"
             >
               <Plus size={14} /> Add Client / Partner
             </button>
             <button
               type="button"
               onClick={() => saveSection("clients")}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
             >
               <Save size={14} /> Save Clients
             </button>
@@ -897,7 +897,7 @@ const AdminCms = () => {
           {(content.testimonials || []).map((t, idx) => (
             <div
               key={idx}
-              className="space-y-2 rounded-lg border border-[#E5E7EB] bg-white p-4"
+              className="space-y-2 rounded-3xl border border-[#E6DFD5] bg-white p-4"
             >
               <div className="grid gap-3 md:grid-cols-4">
                 <input
@@ -908,7 +908,7 @@ const AdminCms = () => {
                     setContent({ ...content, testimonials: next });
                   }}
                   placeholder="Customer Name"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
                 <input
                   value={t.role}
@@ -918,7 +918,7 @@ const AdminCms = () => {
                     setContent({ ...content, testimonials: next });
                   }}
                   placeholder="Role"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
                 <input
                   value={t.company}
@@ -928,7 +928,7 @@ const AdminCms = () => {
                     setContent({ ...content, testimonials: next });
                   }}
                   placeholder="City / Company"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
                 <input
                   type="number"
@@ -940,7 +940,7 @@ const AdminCms = () => {
                     next[idx] = { ...t, rating: Number(e.target.value) };
                     setContent({ ...content, testimonials: next });
                   }}
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
               </div>
               <textarea
@@ -952,7 +952,7 @@ const AdminCms = () => {
                   setContent({ ...content, testimonials: next });
                 }}
                 placeholder="Quote"
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
           ))}
@@ -968,14 +968,14 @@ const AdminCms = () => {
                   ],
                 })
               }
-              className="inline-flex items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#D8D0C5] bg-white px-3 py-2 text-xs"
             >
               <Plus size={14} /> Add Review
             </button>
             <button
               type="button"
               onClick={() => saveSection("testimonials")}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
             >
               <Save size={14} /> Save Testimonials
             </button>
@@ -989,7 +989,7 @@ const AdminCms = () => {
           {(content.faqs || []).map((f, idx) => (
             <div
               key={idx}
-              className="space-y-2 rounded-lg border border-[#E5E7EB] bg-white p-4"
+              className="space-y-2 rounded-3xl border border-[#E6DFD5] bg-white p-4"
             >
               <div className="grid gap-3 md:grid-cols-3">
                 <input
@@ -1000,7 +1000,7 @@ const AdminCms = () => {
                     setContent({ ...content, faqs: next });
                   }}
                   placeholder="Category"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
                 />
                 <input
                   value={f.question}
@@ -1010,7 +1010,7 @@ const AdminCms = () => {
                     setContent({ ...content, faqs: next });
                   }}
                   placeholder="Question"
-                  className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs md:col-span-2"
+                  className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs md:col-span-2"
                 />
               </div>
               <textarea
@@ -1022,7 +1022,7 @@ const AdminCms = () => {
                   setContent({ ...content, faqs: next });
                 }}
                 placeholder="Answer"
-                className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
               />
             </div>
           ))}
@@ -1038,14 +1038,14 @@ const AdminCms = () => {
                   ],
                 })
               }
-              className="inline-flex items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#D8D0C5] bg-white px-3 py-2 text-xs"
             >
               <Plus size={14} /> Add FAQ
             </button>
             <button
               type="button"
               onClick={() => saveSection("faqs")}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
             >
               <Save size={14} /> Save FAQs
             </button>
@@ -1055,7 +1055,7 @@ const AdminCms = () => {
 
       {/* CONTACT INFO TAB */}
       {tab === "contact" && (
-        <div className="space-y-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
+        <div className="space-y-4 rounded-3xl border border-[#E6DFD5] bg-white p-5">
           <div className="grid gap-4 md:grid-cols-2">
             <input
               value={content.contact?.email || ""}
@@ -1066,7 +1066,7 @@ const AdminCms = () => {
                 })
               }
               placeholder="Support Email"
-              className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
             <input
               value={content.contact?.phone || ""}
@@ -1077,7 +1077,7 @@ const AdminCms = () => {
                 })
               }
               placeholder="Phone Number"
-              className="rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
           </div>
           <input
@@ -1089,7 +1089,7 @@ const AdminCms = () => {
               })
             }
             placeholder="Business Address"
-            className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
           />
           <input
             value={content.contact?.supportHours || ""}
@@ -1100,12 +1100,12 @@ const AdminCms = () => {
               })
             }
             placeholder="Support Hours"
-            className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
           />
           <button
             type="button"
             onClick={() => saveSection("contact")}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
           >
             <Save size={14} /> Save Contact Info
           </button>
@@ -1114,9 +1114,9 @@ const AdminCms = () => {
 
       {/* LEGAL TAB */}
       {tab === "legal" && (
-        <div className="space-y-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
+        <div className="space-y-4 rounded-3xl border border-[#E6DFD5] bg-white p-5">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Privacy Policy
             </label>
             <textarea
@@ -1128,11 +1128,11 @@ const AdminCms = () => {
                   legal: { ...content.legal, privacyPolicy: e.target.value },
                 })
               }
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#334155]">
+            <label className="mb-1 block text-xs font-medium text-[#333333]">
               Terms of Service
             </label>
             <textarea
@@ -1144,13 +1144,13 @@ const AdminCms = () => {
                   legal: { ...content.legal, termsOfService: e.target.value },
                 })
               }
-              className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-xs"
+              className="w-full rounded-xl border border-[#D8D0C5] px-3 py-2 text-xs"
             />
           </div>
           <button
             type="button"
             onClick={() => saveSection("legal")}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white"
           >
             <Save size={14} /> Save Legal Pages
           </button>

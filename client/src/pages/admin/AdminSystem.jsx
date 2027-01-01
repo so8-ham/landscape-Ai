@@ -101,13 +101,13 @@ const AdminSystem = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-[#64748B] tabular-nums">
+        <p className="text-xs text-[#666666] tabular-nums">
           Last checked: {formatDateTime(system?.timestamp)}
         </p>
         <button
           type="button"
           onClick={loadHealth}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#D8D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#333333] hover:bg-[#FAF7F2]"
         >
           <RefreshCw size={13} />
           <span>Refresh Health</span>
@@ -115,118 +115,118 @@ const AdminSystem = () => {
       </div>
 
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#DC2626]">
           {error}
         </div>
       )}
 
       {backupMessage && (
-        <div className="rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-xs text-[#15803D]">
+        <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-xs text-[#15803D]">
           {backupMessage}
         </div>
       )}
 
       {system && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <span className="text-xs text-[#64748B]">Backend API Status</span>
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+            <span className="text-xs text-[#666666]">Backend API Status</span>
             <div className="mt-2 flex items-center justify-between">
-              <span className="text-lg font-bold text-[#0F172A]">
+              <span className="text-lg font-bold text-[#111111]">
                 {system.backendStatus}
               </span>
               <span
-                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                   system.backendStatus === "UP" ? "COMPLETED" : "FAILED"
                 )}`}
               >
                 {system.environment}
               </span>
             </div>
-            <p className="mt-2 text-xs text-[#64748B] tabular-nums">
+            <p className="mt-2 text-xs text-[#666666] tabular-nums">
               Uptime: {formatUptime(system.uptimeSeconds)}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <span className="text-xs text-[#64748B]">MongoDB Connection</span>
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+            <span className="text-xs text-[#666666]">MongoDB Connection</span>
             <div className="mt-2 flex items-center justify-between">
-              <span className="text-lg font-bold text-[#0F172A]">
+              <span className="text-lg font-bold text-[#111111]">
                 {system.database?.connected ? "Connected" : "Disconnected"}
               </span>
               <span
-                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                   system.database?.connected ? "COMPLETED" : "FAILED"
                 )}`}
               >
                 {system.database?.status}
               </span>
             </div>
-            <p className="mt-2 text-xs text-[#64748B]">
+            <p className="mt-2 text-xs text-[#666666]">
               Database: {system.database?.database || "Unavailable"}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <span className="text-xs text-[#64748B]">Cloudinary Storage</span>
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+            <span className="text-xs text-[#666666]">Cloudinary Storage</span>
             <div className="mt-2 flex items-center justify-between">
-              <span className="text-lg font-bold text-[#0F172A]">
+              <span className="text-lg font-bold text-[#111111]">
                 {system.cloudinary?.reachable ? "Connected" : "Unreachable"}
               </span>
               <span
-                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                   system.cloudinary?.reachable ? "COMPLETED" : "FAILED"
                 )}`}
               >
                 {system.cloudinary?.configured ? "Configured" : "Not Set"}
               </span>
             </div>
-            <p className="mt-2 text-xs text-[#64748B]">
+            <p className="mt-2 text-xs text-[#666666]">
               {system.cloudinary?.message}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <span className="text-xs text-[#64748B]">AI Extraction Engine</span>
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+            <span className="text-xs text-[#666666]">AI Extraction Engine</span>
             <div className="mt-2 flex items-center justify-between">
-              <span className="text-lg font-bold text-[#0F172A]">
+              <span className="text-lg font-bold text-[#111111]">
                 {system.ai?.provider}
               </span>
               <span
-                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                   system.ai?.configured ? "COMPLETED" : "FAILED"
                 )}`}
               >
                 {system.ai?.configured ? "Configured" : "Missing Key"}
               </span>
             </div>
-            <p className="font-mono-id mt-2 text-xs text-[#64748B]">
+            <p className="font-mono-id mt-2 text-xs text-[#666666]">
               Model: {system.ai?.model}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <span className="text-xs text-[#64748B]">
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+            <span className="text-xs text-[#666666]">
               Document Storage Usage
             </span>
-            <p className="mt-2 text-lg font-bold text-[#0F172A] tabular-nums">
+            <p className="mt-2 text-lg font-bold text-[#111111] tabular-nums">
               {formatFileSize(system.storageUsage?.totalBytes || 0)}
             </p>
-            <p className="mt-2 text-xs text-[#64748B] tabular-nums">
+            <p className="mt-2 text-xs text-[#666666] tabular-nums">
               Active tracked files: {system.storageUsage?.totalFiles ?? 0}
             </p>
           </div>
 
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-            <span className="text-xs text-[#64748B]">
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white p-5">
+            <span className="text-xs text-[#666666]">
               Runtime API Error Counts
             </span>
-            <div className="mt-2 flex gap-6 text-sm font-bold text-[#0F172A] tabular-nums">
+            <div className="mt-2 flex gap-6 text-sm font-bold text-[#111111] tabular-nums">
               <span>4xx: {system.errorMetrics?.total4xxErrors ?? 0}</span>
               <span className="text-[#DC2626]">
                 5xx: {system.errorMetrics?.total5xxErrors ?? 0}
               </span>
             </div>
-            <p className="mt-2 text-xs text-[#64748B] tabular-nums">
+            <p className="mt-2 text-xs text-[#666666] tabular-nums">
               Last error:{" "}
               {system.errorMetrics?.lastErrorAt
                 ? formatDateTime(system.errorMetrics.lastErrorAt)
@@ -237,15 +237,15 @@ const AdminSystem = () => {
       )}
 
       {/* Database Backup & Recovery Section */}
-      <div className="rounded-lg border border-[#E5E7EB] bg-white">
-        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-3xl border border-[#E6DFD5] bg-white">
+        <div className="flex flex-col gap-3 border-b border-[#E6DFD5] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <DatabaseBackup size={18} className="text-[#0F766E]" />
+            <DatabaseBackup size={18} className="text-[#438D93]" />
             <div>
-              <h2 className="text-sm font-semibold text-[#0F172A]">
+              <h2 className="text-sm font-semibold text-[#111111]">
                 Database Backup & Recovery
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#666666]">
                 Export checksummed JSON snapshots or verify a backup file before
                 restoring.
               </p>
@@ -256,13 +256,13 @@ const AdminSystem = () => {
               type="button"
               disabled={backupBusy}
               onClick={handleExportBackup}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2A2A2A] disabled:opacity-60"
             >
               <Download size={13} />
               <span>Export Backup (JSON)</span>
             </button>
 
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D8D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#333333] hover:bg-[#FAF7F2]">
               <Upload size={13} />
               <span>Verify Backup File</span>
               <input
@@ -276,7 +276,7 @@ const AdminSystem = () => {
         </div>
 
         {backups.length === 0 ? (
-          <p className="px-5 py-6 text-center text-xs text-[#64748B]">
+          <p className="px-5 py-6 text-center text-xs text-[#666666]">
             No backups exported yet. Click &quot;Export Backup (JSON)&quot; or
             run <span className="font-mono-id">npm run backup</span> inside{" "}
             <span className="font-mono-id">server/</span>.
@@ -284,7 +284,7 @@ const AdminSystem = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E5E7EB] bg-[#F8FAFC] text-[#64748B]">
+              <thead className="border-b border-[#E6DFD5] bg-[#FAF7F2] text-[#666666]">
                 <tr>
                   <th className="px-5 py-2.5 font-medium">Backup File</th>
                   <th className="px-5 py-2.5 font-medium">Records</th>
@@ -293,28 +293,28 @@ const AdminSystem = () => {
                   <th className="px-5 py-2.5 font-medium">Created</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-[#F0EAE2]">
                 {backups.map((b) => (
                   <tr key={b._id}>
-                    <td className="font-mono-id px-5 py-3 text-[#0F172A]">
+                    <td className="font-mono-id px-5 py-3 text-[#111111]">
                       {b.backupName}
                     </td>
-                    <td className="px-5 py-3 text-[#334155] tabular-nums">
+                    <td className="px-5 py-3 text-[#333333] tabular-nums">
                       {b.totalDocuments}
                     </td>
-                    <td className="px-5 py-3 text-[#334155] tabular-nums">
+                    <td className="px-5 py-3 text-[#333333] tabular-nums">
                       {formatFileSize(b.sizeBytes)}
                     </td>
                     <td className="px-5 py-3">
                       <span
-                        className={`rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                           b.status === "RESTORED" ? "COMPLETED" : b.status
                         )}`}
                       >
                         {b.status}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-[#64748B] tabular-nums">
+                    <td className="px-5 py-3 text-[#666666] tabular-nums">
                       {formatDateTime(b.createdAt)}
                     </td>
                   </tr>
