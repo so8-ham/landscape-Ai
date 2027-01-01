@@ -126,12 +126,12 @@ const DocumentList = ({
 
   if (documents.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-[#D1D5DB] bg-white px-6 py-10 text-center">
+      <div className="rounded-3xl border border-dashed border-[#D8D0C5] bg-white px-6 py-10 text-center">
         <FileText size={24} strokeWidth={1.5} className="mx-auto text-[#94A3B8]" />
-        <p className="mt-2.5 text-sm font-medium text-[#0F172A]">
+        <p className="mt-2.5 text-sm font-medium text-[#111111]">
           No documents uploaded for this property
         </p>
-        <p className="mt-1 text-xs text-[#64748B]">
+        <p className="mt-1 text-xs text-[#666666]">
           Upload Sale Deeds, Encumbrance Certificates, or Khata/Khasra records
           to begin extraction.
         </p>
@@ -150,10 +150,10 @@ const DocumentList = ({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+      <div className="overflow-hidden rounded-3xl border border-[#E6DFD5] bg-white">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-xs">
-            <thead className="bg-[#F8FAFC] font-medium text-[#64748B]">
+          <table className="min-w-full divide-y divide-[#F0EAE2] text-left text-xs">
+            <thead className="bg-[#FAF7F2] font-medium text-[#666666]">
               <tr>
                 {onToggleSelect && (
                   <th className="w-10 px-4 py-3">Select</th>
@@ -166,11 +166,11 @@ const DocumentList = ({
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB]">
+            <tbody className="divide-y divide-[#F0EAE2]">
               {documents.map((doc) => {
                 const isBusy = busyDocId === doc._id;
                 return (
-                  <tr key={doc._id} className="hover:bg-[#F8FAFC]">
+                  <tr key={doc._id} className="hover:bg-[#FAF7F2]">
                     {onToggleSelect && (
                       <td className="px-4 py-3">
                         <input
@@ -178,15 +178,15 @@ const DocumentList = ({
                           checked={selectedDocIds.includes(doc._id)}
                           onChange={() => onToggleSelect(doc._id)}
                           aria-label={`Select ${doc.documentName}`}
-                          className="h-4 w-4 rounded border-[#D1D5DB] text-[#0F766E] focus:ring-[#0F766E]"
+                          className="h-4 w-4 rounded border-[#D8D0C5] text-[#438D93] focus:ring-[#0F766E]"
                         />
                       </td>
                     )}
                     <td className="px-4 py-3">
-                      <p className="max-w-[220px] truncate font-medium text-[#0F172A]">
+                      <p className="max-w-[220px] truncate font-medium text-[#111111]">
                         {doc.documentName}
                       </p>
-                      <p className="text-[11px] text-[#64748B] tabular-nums">
+                      <p className="text-[11px] text-[#666666] tabular-nums">
                         {formatFileSize(doc.fileSize)}
                         {doc.pageCount ? ` • ${doc.pageCount} pg(s)` : ""}
                       </p>
@@ -198,7 +198,7 @@ const DocumentList = ({
                         onChange={(e) =>
                           handleTypeChange(doc._id, e.target.value)
                         }
-                        className="rounded border border-[#D1D5DB] bg-white px-2 py-1 text-xs text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
+                        className="rounded border border-[#D8D0C5] bg-white px-2 py-1 text-xs text-[#111111] focus:border-[#438D93] focus:outline-none"
                       >
                         {DOCUMENT_TYPE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -209,7 +209,7 @@ const DocumentList = ({
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <span
-                        className={`inline-block rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                        className={`inline-block rounded-full border px-3 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                           doc.ocrStatus
                         )}`}
                       >
@@ -218,14 +218,14 @@ const DocumentList = ({
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <span
-                        className={`inline-block rounded border px-2 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
+                        className={`inline-block rounded-full border px-3 py-0.5 text-[11px] font-medium ${getStatusBadgeClasses(
                           doc.processingStatus
                         )}`}
                       >
                         {doc.processingStatus}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-[#64748B] tabular-nums">
+                    <td className="whitespace-nowrap px-4 py-3 text-[#666666] tabular-nums">
                       {formatDate(doc.uploadedAt || doc.createdAt)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
@@ -234,7 +234,7 @@ const DocumentList = ({
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleExtract(doc._id)}
-                          className="inline-flex items-center gap-1 rounded border border-[#0F766E] bg-[#F0FDFA] px-2.5 py-1 text-[11px] font-medium text-[#0F766E] hover:bg-[#CCFBF1] disabled:opacity-60"
+                          className="inline-flex items-center gap-1 rounded border border-[#438D93] bg-[#EAF4F4] px-2.5 py-1 text-[11px] font-medium text-[#438D93] hover:bg-[#CCFBF1] disabled:opacity-60"
                         >
                           {isBusy && busyAction === "extract" ? (
                             <InlineSpinner size={12} />
@@ -253,7 +253,7 @@ const DocumentList = ({
                           disabled={isBusy}
                           onClick={() => handleInspect(doc)}
                           title="Inspect extracted fields"
-                          className="rounded border border-[#E5E7EB] bg-white p-1.5 text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                          className="rounded border border-[#E6DFD5] bg-white p-1.5 text-[#555555] hover:bg-[#FAF7F2] hover:text-[#111111]"
                         >
                           <Eye size={14} strokeWidth={1.5} />
                         </button>
@@ -263,7 +263,7 @@ const DocumentList = ({
                           disabled={isBusy}
                           onClick={() => handleDownload(doc)}
                           title="Download document"
-                          className="rounded border border-[#E5E7EB] bg-white p-1.5 text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                          className="rounded border border-[#E6DFD5] bg-white p-1.5 text-[#555555] hover:bg-[#FAF7F2] hover:text-[#111111]"
                         >
                           <Download size={14} strokeWidth={1.5} />
                         </button>
@@ -273,7 +273,7 @@ const DocumentList = ({
                           disabled={isBusy}
                           onClick={() => setConfirmDeleteDoc(doc)}
                           title="Delete document"
-                          className="rounded border border-[#E5E7EB] bg-white p-1.5 text-[#64748B] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                          className="rounded border border-[#E6DFD5] bg-white p-1.5 text-[#666666] hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                         >
                           <Trash2 size={14} strokeWidth={1.5} />
                         </button>
@@ -290,13 +290,13 @@ const DocumentList = ({
       {/* Extraction Versions Inspector Modal */}
       {inspectionModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-4">
-          <div className="flex max-h-[88vh] w-full max-w-3xl flex-col rounded-lg border border-[#E5E7EB] bg-white shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4">
+          <div className="flex max-h-[88vh] w-full max-w-3xl flex-col rounded-3xl border border-[#E6DFD5] bg-white shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#E6DFD5] px-5 py-4">
               <div>
-                <h3 className="text-sm font-semibold text-[#0F172A]">
+                <h3 className="text-sm font-semibold text-[#111111]">
                   Extraction History — {inspectionModal.documentName}
                 </h3>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-[#666666]">
                   {inspectionModal.extractions.length} extraction version(s)
                   recorded
                 </p>
@@ -304,7 +304,7 @@ const DocumentList = ({
               <button
                 type="button"
                 onClick={() => setInspectionModal(null)}
-                className="rounded p-1 text-[#64748B] hover:bg-[#F1F5F9]"
+                className="rounded p-1 text-[#666666] hover:bg-[#FAF7F2]"
               >
                 <X size={18} strokeWidth={1.5} />
               </button>
@@ -312,7 +312,7 @@ const DocumentList = ({
 
             <div className="flex-1 overflow-y-auto p-5">
               {inspectionModal.extractions.length === 0 ? (
-                <p className="text-sm text-[#475569]">
+                <p className="text-sm text-[#555555]">
                   No extractions have been run for this document yet. Click{" "}
                   <strong>Extract</strong> to run OCR and AI field extraction.
                 </p>
@@ -331,8 +331,8 @@ const DocumentList = ({
                         }
                         className={`rounded-md border px-3 py-1.5 text-xs font-medium tabular-nums ${
                           inspectionModal.selectedIndex === idx
-                            ? "border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]"
-                            : "border-[#E5E7EB] bg-white text-[#475569]"
+                            ? "border-[#438D93] bg-[#EAF4F4] text-[#438D93]"
+                            : "border-[#E6DFD5] bg-white text-[#555555]"
                         }`}
                       >
                         Version {ext.extractionVersion} ({ext.status})
@@ -342,30 +342,30 @@ const DocumentList = ({
 
                   {activeExtraction && (
                     <div className="space-y-4 text-xs">
-                      <div className="grid gap-3 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-4 sm:grid-cols-2">
+                      <div className="grid gap-3 rounded-md border border-[#E6DFD5] bg-[#FAF7F2] p-4 sm:grid-cols-2">
                         <div>
-                          <span className="text-[#64748B]">AI Category:</span>{" "}
-                          <span className="font-medium text-[#0F172A]">
+                          <span className="text-[#666666]">AI Category:</span>{" "}
+                          <span className="font-medium text-[#111111]">
                             {activeExtraction.documentCategory || "—"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">Model:</span>{" "}
-                          <span className="font-mono-id text-[#0F172A]">
+                          <span className="text-[#666666]">Model:</span>{" "}
+                          <span className="font-mono-id text-[#111111]">
                             {activeExtraction.aiModel || "—"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">Owner Names:</span>{" "}
-                          <span className="font-medium text-[#0F172A]">
+                          <span className="text-[#666666]">Owner Names:</span>{" "}
+                          <span className="font-medium text-[#111111]">
                             {activeExtraction.ownerNames?.join(", ") || "—"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">
+                          <span className="text-[#666666]">
                             Seller / Buyer:
                           </span>{" "}
-                          <span className="font-medium text-[#0F172A]">
+                          <span className="font-medium text-[#111111]">
                             {[
                               activeExtraction.sellerNames?.join(", "),
                               activeExtraction.buyerNames?.join(", "),
@@ -375,8 +375,8 @@ const DocumentList = ({
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">Survey / Plot:</span>{" "}
-                          <span className="font-mono-id text-[#0F172A]">
+                          <span className="text-[#666666]">Survey / Plot:</span>{" "}
+                          <span className="font-mono-id text-[#111111]">
                             {[
                               activeExtraction.surveyNumber,
                               activeExtraction.plotNumber,
@@ -386,10 +386,10 @@ const DocumentList = ({
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">
+                          <span className="text-[#666666]">
                             Khata / Khasra / Khatian:
                           </span>{" "}
-                          <span className="font-mono-id text-[#0F172A]">
+                          <span className="font-mono-id text-[#111111]">
                             {[
                               activeExtraction.khataNumber,
                               activeExtraction.khasraNumber,
@@ -400,8 +400,8 @@ const DocumentList = ({
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">Area:</span>{" "}
-                          <span className="font-medium text-[#0F172A] tabular-nums">
+                          <span className="text-[#666666]">Area:</span>{" "}
+                          <span className="font-medium text-[#111111] tabular-nums">
                             {activeExtraction.propertyArea
                               ? `${activeExtraction.propertyArea} ${
                                   activeExtraction.areaUnit || ""
@@ -410,26 +410,26 @@ const DocumentList = ({
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">
+                          <span className="text-[#666666]">
                             Registration No:
                           </span>{" "}
-                          <span className="font-mono-id text-[#0F172A]">
+                          <span className="font-mono-id text-[#111111]">
                             {activeExtraction.registrationNumber || "—"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">
+                          <span className="text-[#666666]">
                             Extracted At:
                           </span>{" "}
-                          <span className="text-[#0F172A] tabular-nums">
+                          <span className="text-[#111111] tabular-nums">
                             {formatDateTime(activeExtraction.createdAt)}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">
+                          <span className="text-[#666666]">
                             Issuing Authority:
                           </span>{" "}
-                          <span className="text-[#0F172A]">
+                          <span className="text-[#111111]">
                             {activeExtraction.issuingAuthority || "—"}
                           </span>
                         </div>
@@ -437,10 +437,10 @@ const DocumentList = ({
 
                       {activeExtraction.rawText && (
                         <div>
-                          <h4 className="mb-1.5 font-semibold text-[#0F172A]">
+                          <h4 className="mb-1.5 font-semibold text-[#111111]">
                             Extracted OCR Text
                           </h4>
-                          <pre className="max-h-52 overflow-y-auto whitespace-pre-wrap rounded-md border border-[#E5E7EB] bg-[#F8FAFC] p-3 font-mono-id text-[11px] leading-relaxed text-[#334155]">
+                          <pre className="max-h-52 overflow-y-auto whitespace-pre-wrap rounded-md border border-[#E6DFD5] bg-[#FAF7F2] p-3 font-mono-id text-[11px] leading-relaxed text-[#333333]">
                             {activeExtraction.rawText}
                           </pre>
                         </div>
@@ -457,11 +457,11 @@ const DocumentList = ({
       {/* Delete Confirmation Modal */}
       {confirmDeleteDoc && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-4">
-          <div className="w-full max-w-sm rounded-lg border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-semibold text-[#0F172A]">
+          <div className="w-full max-w-sm rounded-3xl border border-[#E6DFD5] bg-white p-5 shadow-sm">
+            <h3 className="text-sm font-semibold text-[#111111]">
               Delete Document?
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#555555]">
               Remove <strong>{confirmDeleteDoc.documentName}</strong> from this
               property dossier and private storage?
             </p>
@@ -469,7 +469,7 @@ const DocumentList = ({
               <button
                 type="button"
                 onClick={() => setConfirmDeleteDoc(null)}
-                className="rounded-md border border-[#D1D5DB] px-3.5 py-1.5 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                className="rounded-xl border border-[#D8D0C5] px-3.5 py-1.5 text-xs font-medium text-[#555555] hover:bg-[#FAF7F2]"
               >
                 Cancel
               </button>
