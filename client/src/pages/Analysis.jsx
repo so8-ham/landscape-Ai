@@ -15,7 +15,13 @@ import RiskFinding from "../components/analysis/RiskFinding.jsx";
 import ComparisonResult from "../components/analysis/ComparisonResult.jsx";
 import { InlineSpinner, PageLoader } from "../components/common/Loader.jsx";
 
-const SEVERITY_FILTERS = ["ALL", "CRITICAL", "HIGH", "MEDIUM", "LOW"];
+const SEVERITY_FILTERS = [
+  { key: "ALL", label: "All" },
+  { key: "CRITICAL", label: "Critical" },
+  { key: "HIGH", label: "High" },
+  { key: "MEDIUM", label: "Medium" },
+  { key: "LOW", label: "Low" },
+];
 
 const Analysis = () => {
   const { id } = useParams();
@@ -60,11 +66,11 @@ const Analysis = () => {
     }
   };
 
-  if (loading) return <PageLoader label="Loading audit results..." />;
+  if (loading) return <PageLoader label="Loading your property check..." />;
 
   if (!analysis) {
     return (
-      <div className="rounded-lg border border-[#FECACA] bg-white p-6 text-sm text-[#DC2626]">
+      <div className="rounded-3xl border border-[#FECACA] bg-white p-6 text-sm text-[#DC2626]">
         {error || "Analysis not found."}
       </div>
     );
@@ -77,29 +83,29 @@ const Analysis = () => {
       : findings.filter((f) => f.severity === severityFilter);
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-7 pb-8">
+      {/* Editorial Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Link
             to={property?._id ? `/properties/${property._id}` : "/properties"}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] hover:text-[#0F172A]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444444] transition-colors hover:border-[#111111] hover:text-[#111111]"
           >
-            <ArrowLeft size={14} strokeWidth={1.6} />
+            <ArrowLeft size={13} strokeWidth={1.8} />
             <span>
               Back to {property?.propertyName || "Property Dossier"}
             </span>
           </Link>
-          <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <h2 className="text-xl font-bold text-[#0F172A]">
-              Due Diligence Audit
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <h2 className="text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
+              Property Check <span className="text-[#438D93]">Summary.</span>
             </h2>
-            <span className="font-mono-id rounded border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-xs font-medium text-[#475569]">
+            <span className="font-mono-id rounded-full border border-[#E6DFD5] bg-white px-3 py-1 text-[11px] font-medium text-[#555555]">
               {analysis.analysisNumber}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#64748B] tabular-nums">
-            Analysed {analysis.totalDocuments} document(s) • Completed{" "}
+          <p className="mt-1 text-xs text-[#666666] tabular-nums">
+            Checked {analysis.totalDocuments} document(s) •{" "}
             {formatDateTime(analysis.completedAt || analysis.updatedAt)}
           </p>
         </div>
@@ -109,20 +115,20 @@ const Analysis = () => {
             type="button"
             disabled={preparingReport}
             onClick={handleOpenReport}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60"
           >
             {preparingReport ? (
               <InlineSpinner size={14} />
             ) : (
-              <FileText size={15} strokeWidth={1.6} />
+              <FileText size={15} strokeWidth={1.8} />
             )}
-            <span>Preview & Download PDF Report</span>
+            <span>Download PDF Report</span>
           </button>
         )}
       </div>
 
       {error && (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#DC2626]">
+        <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-5 py-3.5 text-xs font-medium text-[#DC2626]">
           {error}
         </div>
       )}
@@ -134,42 +140,45 @@ const Analysis = () => {
       {/* Findings Section */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-semibold text-[#0F172A]">
-            Detected Risk Indicators ({filteredFindings.length})
-          </h3>
+          <div>
+            <h3 className="text-lg font-bold text-[#111111]">
+              Items to Review ({filteredFindings.length})
+            </h3>
+            <p className="text-xs text-[#666666]">
+              Tap any card below to see exact details and where we found it.
+            </p>
+          </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5 rounded-full border border-[#E6DFD5] bg-white p-1">
             {SEVERITY_FILTERS.map((sev) => (
               <button
-                key={sev}
+                key={sev.key}
                 type="button"
-                onClick={() => setSeverityFilter(sev)}
-                className={`rounded-md border px-3 py-1 text-xs font-medium transition-colors ${
-                  severityFilter === sev
-                    ? "border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]"
-                    : "border-[#E5E7EB] bg-white text-[#475569] hover:bg-[#F8FAFC]"
+                onClick={() => setSeverityFilter(sev.key)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  severityFilter === sev.key
+                    ? "bg-[#111111] text-white"
+                    : "text-[#555555] hover:bg-[#FAF7F2]"
                 }`}
               >
-                {sev}
+                {sev.label}
               </button>
             ))}
           </div>
         </div>
 
         {filteredFindings.length === 0 ? (
-          <div className="rounded-lg border border-[#E5E7EB] bg-white px-6 py-10 text-center">
-            <CheckCircle2
-              size={24}
-              strokeWidth={1.5}
-              className="mx-auto text-[#15803D]"
-            />
-            <p className="mt-2.5 text-sm font-medium text-[#0F172A]">
-              No findings in this filter
+          <div className="rounded-3xl border border-[#E6DFD5] bg-white px-6 py-12 text-center">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0FDF4] text-[#15803D]">
+              <CheckCircle2 size={24} strokeWidth={1.8} />
+            </span>
+            <p className="mt-3 text-base font-bold text-[#111111]">
+              No items in this category
             </p>
-            <p className="mt-1 text-xs text-[#64748B]">
+            <p className="mt-1 text-xs text-[#666666]">
               {findings.length === 0
-                ? "Automated cross-checks found no discrepancies across the submitted documents."
-                : "Select 'ALL' to view all flagged items."}
+                ? "We found no issues across the uploaded documents."
+                : "Select 'All' to see every flagged item."}
             </p>
           </div>
         ) : (
