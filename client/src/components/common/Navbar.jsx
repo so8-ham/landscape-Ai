@@ -160,48 +160,48 @@ const Navbar = ({ onOpenSidebar }) => {
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 mt-1.5 w-56 rounded-lg border border-[#E5E7EB] bg-white py-1.5 shadow-sm">
-              <div className="border-b border-[#E5E7EB] px-3.5 py-2">
-                <p className="truncate text-xs font-semibold text-[#0F172A]">
+            <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#E6DFD5] bg-white py-2 shadow-lg">
+              <div className="border-b border-[#F0EAE2] px-4 py-2.5">
+                <p className="truncate text-xs font-bold text-[#111111]">
                   {user?.name}
                 </p>
-                <p className="truncate text-[11px] text-[#64748B]">
+                <p className="truncate text-[11px] text-[#666666]">
                   {user?.email}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={openProfileModal}
-                className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]"
+                className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs font-medium text-[#333333] hover:bg-[#FAF7F2]"
               >
-                <UserIcon size={14} strokeWidth={1.5} />
+                <UserIcon size={14} strokeWidth={1.7} className="text-[#438D93]" />
                 <span>Profile Settings</span>
               </button>
               <button
                 type="button"
                 onClick={openPasswordModal}
-                className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]"
+                className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs font-medium text-[#333333] hover:bg-[#FAF7F2]"
               >
-                <KeyRound size={14} strokeWidth={1.5} />
+                <KeyRound size={14} strokeWidth={1.7} className="text-[#438D93]" />
                 <span>Change Password</span>
               </button>
               {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
                 <Link
                   to="/admin/dashboard"
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-[#0F766E] hover:bg-[#F0FDFA]"
+                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-[#438D93] hover:bg-[#EAF4F4]"
                 >
-                  <ShieldCheck size={14} strokeWidth={1.5} />
+                  <ShieldCheck size={14} strokeWidth={1.7} />
                   <span>Admin Console</span>
                 </Link>
               )}
-              <div className="my-1 border-t border-[#E5E7EB]" />
+              <div className="my-1.5 border-t border-[#F0EAE2]" />
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-[#DC2626] hover:bg-[#FEF2F2]"
+                className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2]"
               >
-                <LogOut size={14} strokeWidth={1.5} />
+                <LogOut size={14} strokeWidth={1.7} />
                 <span>Sign Out</span>
               </button>
             </div>
@@ -211,26 +211,43 @@ const Navbar = ({ onOpenSidebar }) => {
       </header>
 
       {accountModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-4">
-          <div className="w-full max-w-md rounded-lg border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#0F172A]">
-                {accountModal === "profile"
-                  ? "Profile Settings"
-                  : "Change Password"}
-              </h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-3xl border border-[#E6DFD5] bg-white p-6 shadow-xl sm:p-7">
+            <div className="mb-5 flex items-start justify-between gap-3 border-b border-[#F0EAE2] pb-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EAF4F4] text-[#438D93]">
+                  {accountModal === "profile" ? (
+                    <UserIcon size={18} strokeWidth={1.8} />
+                  ) : (
+                    <KeyRound size={18} strokeWidth={1.8} />
+                  )}
+                </span>
+                <div>
+                  <h2 className="text-base font-bold text-[#111111]">
+                    {accountModal === "profile"
+                      ? "Profile Settings"
+                      : "Change Password"}
+                  </h2>
+                  <p className="text-xs text-[#666666]">
+                    {accountModal === "profile"
+                      ? "Update your personal or business details."
+                      : "Choose a strong new password (6+ characters)."}
+                  </p>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setAccountModal(null)}
-                className="rounded-md p-1 text-[#64748B] hover:bg-[#F1F5F9]"
+                aria-label="Close modal"
+                className="rounded-full border border-[#E6DFD5] p-1.5 text-[#666666] transition-colors hover:border-[#111111] hover:text-[#111111]"
               >
-                <X size={18} strokeWidth={1.5} />
+                <X size={16} strokeWidth={1.8} />
               </button>
             </div>
 
             {feedback.text && (
               <div
-                className={`mb-4 rounded-md border px-3 py-2 text-xs ${
+                className={`mb-4 rounded-2xl border px-4 py-3 text-xs font-medium ${
                   feedback.type === "success"
                     ? "border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]"
                     : "border-[#FECACA] bg-[#FEF2F2] text-[#DC2626]"
@@ -241,9 +258,9 @@ const Navbar = ({ onOpenSidebar }) => {
             )}
 
             {accountModal === "profile" ? (
-              <form onSubmit={handleProfileSave} className="space-y-3.5">
+              <form onSubmit={handleProfileSave} className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#334155]">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333333]">
                     Full Name
                   </label>
                   <input
@@ -253,11 +270,11 @@ const Navbar = ({ onOpenSidebar }) => {
                     onChange={(e) =>
                       setProfileForm({ ...profileForm, name: e.target.value })
                     }
-                    className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2 text-sm text-[#111111] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#334155]">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333333]">
                     Phone Number
                   </label>
                   <input
@@ -267,11 +284,11 @@ const Navbar = ({ onOpenSidebar }) => {
                       setProfileForm({ ...profileForm, phone: e.target.value })
                     }
                     placeholder="+91 9876543210"
-                    className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2 text-sm text-[#111111] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#334155]">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333333]">
                     Account Type
                   </label>
                   <select
@@ -282,7 +299,7 @@ const Navbar = ({ onOpenSidebar }) => {
                         accountType: e.target.value,
                       })
                     }
-                    className="w-full rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                    className="min-h-[44px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2 text-sm text-[#111111] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
                   >
                     <option value="INDIVIDUAL">Individual</option>
                     <option value="BUSINESS">Business / Consultancy</option>
@@ -290,7 +307,7 @@ const Navbar = ({ onOpenSidebar }) => {
                 </div>
                 {profileForm.accountType === "BUSINESS" && (
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-[#334155]">
+                    <label className="mb-1.5 block text-xs font-semibold text-[#333333]">
                       Business Name
                     </label>
                     <input
@@ -303,22 +320,22 @@ const Navbar = ({ onOpenSidebar }) => {
                           businessName: e.target.value,
                         })
                       }
-                      className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2 text-sm text-[#111111] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
                     />
                   </div>
                 )}
-                <div className="flex justify-end gap-2 pt-2">
+                <div className="flex justify-end gap-2.5 pt-3">
                   <button
                     type="button"
                     onClick={() => setAccountModal(null)}
-                    className="rounded-md border border-[#E5E7EB] px-3.5 py-2 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                    className="h-11 rounded-full border border-[#D8D0C5] bg-white px-5 text-xs font-medium text-[#444444] transition-colors hover:border-[#111111] hover:text-[#111111]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60"
                   >
                     {saving && <InlineSpinner size={14} />}
                     <span>Save Changes</span>
@@ -326,9 +343,9 @@ const Navbar = ({ onOpenSidebar }) => {
                 </div>
               </form>
             ) : (
-              <form onSubmit={handlePasswordSave} className="space-y-3.5">
+              <form onSubmit={handlePasswordSave} className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#334155]">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333333]">
                     Current Password
                   </label>
                   <input
@@ -341,11 +358,12 @@ const Navbar = ({ onOpenSidebar }) => {
                         currentPassword: e.target.value,
                       })
                     }
-                    className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                    placeholder="Enter current password"
+                    className="min-h-[44px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2 text-sm text-[#111111] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#334155]">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333333]">
                     New Password
                   </label>
                   <input
@@ -359,21 +377,22 @@ const Navbar = ({ onOpenSidebar }) => {
                         newPassword: e.target.value,
                       })
                     }
-                    className="w-full rounded-md border border-[#D1D5DB] px-3 py-2 text-sm focus:border-[#0F766E] focus:outline-none"
+                    placeholder="Minimum 6 characters"
+                    className="min-h-[44px] w-full rounded-xl border border-[#D8D0C5] bg-[#FAF7F2]/60 px-4 py-2 text-sm text-[#111111] transition-colors focus:border-[#438D93] focus:bg-white focus:outline-none"
                   />
                 </div>
-                <div className="flex justify-end gap-2 pt-2">
+                <div className="flex justify-end gap-2.5 pt-3">
                   <button
                     type="button"
                     onClick={() => setAccountModal(null)}
-                    className="rounded-md border border-[#E5E7EB] px-3.5 py-2 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                    className="h-11 rounded-full border border-[#D8D0C5] bg-white px-5 text-xs font-medium text-[#444444] transition-colors hover:border-[#111111] hover:text-[#111111]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-medium text-white hover:bg-[#115E59] disabled:opacity-60"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#111111] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#2A2A2A] disabled:opacity-60"
                   >
                     {saving && <InlineSpinner size={14} />}
                     <span>Update Password</span>
