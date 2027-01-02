@@ -103,19 +103,19 @@ html:not(.dark) .bg-\[\#EAF4F4\] {
   }
 }
 
-/* ─── Gloomy Midnight-Blue Dark Mode Theme ────────────────────────────────── */
+/* ─── Gloomy Pure-Black Dark Mode with Subtle Bluish Glow ─────────────────── */
 html.dark,
 html.dark body {
-  background-color: #060b16 !important;
+  background-color: #030305 !important;
   background-image:
-    radial-gradient(ellipse 85% 55% at 12% -10%, rgba(37, 99, 235, 0.22), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 5%, rgba(14, 165, 233, 0.16), transparent 55%),
-    radial-gradient(ellipse 75% 60% at 50% 105%, rgba(30, 58, 138, 0.28), transparent 65%) !important;
+    radial-gradient(ellipse 75% 45% at 15% -8%, rgba(56, 189, 248, 0.14), transparent 58%),
+    radial-gradient(ellipse 65% 42% at 88% 4%, rgba(59, 130, 246, 0.13), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 50% 108%, rgba(37, 99, 235, 0.16), transparent 60%) !important;
   background-attachment: fixed !important;
-  color: #e6eefc !important;
+  color: #f4f7fb !important;
 }
 
-/* Translucent App Canvas */
+/* Transparent / Deep Black Canvas */
 html.dark .bg-\[\#FAF7F2\],
 html.dark .bg-\[\#FAF7F2\]\/95,
 html.dark .bg-\[\#FAF7F2\]\/70,
@@ -125,36 +125,36 @@ html.dark .bg-\[\#FAF7F2\]\/40,
 html.dark .bg-\[\#FAF7F2\]\/35,
 html.dark .bg-\[\#F7F7F5\],
 html.dark .bg-\[\#F8FAFC\] {
-  background-color: rgba(11, 20, 38, 0.58) !important;
+  background-color: rgba(5, 6, 9, 0.65) !important;
 }
 
-/* Glass-like Midnight Headers & Sidebars */
+/* Sleek Black Frosted Headers & Sidebars */
 html.dark header {
-  background-color: rgba(8, 15, 30, 0.78) !important;
-  border-color: rgba(96, 165, 250, 0.16) !important;
-  backdrop-filter: blur(14px);
-}
-
-html.dark aside {
-  background-color: rgba(9, 17, 34, 0.92) !important;
+  background-color: rgba(4, 5, 8, 0.82) !important;
   border-color: rgba(96, 165, 250, 0.14) !important;
   backdrop-filter: blur(14px);
 }
 
-/* Moody Elevated Surfaces & Cards */
+html.dark aside {
+  background-color: rgba(6, 7, 11, 0.94) !important;
+  border-color: rgba(96, 165, 250, 0.12) !important;
+  backdrop-filter: blur(14px);
+}
+
+/* Matte Black Elevated Cards with Subtle Bluish Rim Glow */
 html.dark .bg-white,
 html.dark .bg-white\/90 {
-  background-color: rgba(13, 24, 46, 0.82) !important;
+  background-color: rgba(10, 11, 16, 0.88) !important;
   backdrop-filter: blur(10px);
 }
 
 html.dark .bg-white.rounded-3xl,
 html.dark .bg-white.rounded-2xl {
-  border-color: rgba(96, 165, 250, 0.16) !important;
+  border-color: rgba(125, 211, 252, 0.14) !important;
   box-shadow:
-    0 14px 36px -14px rgba(0, 0, 0, 0.65),
-    0 0 28px -12px rgba(56, 189, 248, 0.14),
-    inset 0 1px 0 rgba(186, 230, 253, 0.08) !important;
+    0 18px 40px -16px rgba(0, 0, 0, 0.9),
+    0 0 32px -14px rgba(59, 130, 246, 0.22),
+    inset 0 1px 0 rgba(147, 197, 253, 0.08) !important;
 }
 
 html.dark .bg-\[\#F0EAE2\],
@@ -162,22 +162,22 @@ html.dark .bg-\[\#E8E6E1\],
 html.dark .bg-\[\#D9D7D2\],
 html.dark .bg-\[\#DDDAD3\],
 html.dark .bg-\[\#F1F5F9\] {
-  background-color: rgba(23, 39, 71, 0.8) !important;
+  background-color: rgba(18, 20, 27, 0.9) !important;
 }
 
 html.dark .bg-\[\#EAF4F4\],
 html.dark .bg-\[\#F0FDFA\] {
-  background-color: rgba(14, 116, 144, 0.2) !important;
+  background-color: rgba(56, 189, 248, 0.1) !important;
 }
 
-/* Primary Buttons: Luminous Moody Blue-Teal Gradient */
+/* Primary Buttons: Sleek Obsidian Black/White with Bluish Glow */
 html.dark .bg-\[\#111111\] {
-  background: linear-gradient(135deg, #1d4ed8 0%, #0e7490 100%) !important;
+  background: linear-gradient(135deg, #161922 0%, #0b0d13 100%) !important;
   color: #f8fafc !important;
-  border-color: rgba(125, 211, 252, 0.28) !important;
+  border: 1px solid rgba(96, 165, 250, 0.32) !important;
   box-shadow:
-    0 8px 24px -8px rgba(14, 165, 233, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    0 6px 22px -6px rgba(56, 189, 248, 0.32),
+    inset 0 1px 0 rgba(186, 230, 253, 0.18) !important;
 }
 
 html.dark .bg-\[\#111111\] .text-white,
@@ -187,10 +187,14 @@ html.dark .bg-\[\#111111\] svg {
 }
 
 html.dark .hover\:bg-\[\#2A2A2A\]:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%) !important;
+  background: linear-gradient(135deg, #1f2533 0%, #111622 100%) !important;
+  border-color: rgba(125, 211, 252, 0.5) !important;
+  box-shadow:
+    0 8px 26px -6px rgba(56, 189, 248, 0.42),
+    inset 0 1px 0 rgba(186, 230, 253, 0.24) !important;
 }
 
-/* Hairline Cool-Blue Borders & Dividers */
+/* Subtle Cool-Blue Hairline Borders & Dividers */
 html.dark .border-\[\#E6DFD5\],
 html.dark .border-\[\#ECE6DD\],
 html.dark .border-\[\#F0EAE2\],
@@ -198,26 +202,26 @@ html.dark .border-\[\#D8D0C5\],
 html.dark .border-\[\#E5E7EB\],
 html.dark .border-\[\#D1D5DB\],
 html.dark .border-\[\#E5DFD7\] {
-  border-color: rgba(96, 165, 250, 0.18) !important;
+  border-color: rgba(147, 197, 253, 0.13) !important;
 }
 
 html.dark .divide-\[\#F0EAE2\] > :not(:first-child),
 html.dark .divide-\[\#E5E7EB\] > :not(:first-child),
 html.dark .divide-\[\#F1F5F9\] > :not(:first-child) {
-  border-color: rgba(96, 165, 250, 0.12) !important;
+  border-color: rgba(147, 197, 253, 0.09) !important;
 }
 
-/* High-Contrast Luminous Typography */
+/* Crisp High-Contrast Typography */
 html.dark .text-\[\#111111\],
 html.dark .text-\[\#0F172A\],
 html.dark .text-\[\#222222\] {
-  color: #eaf2ff !important;
+  color: #f5f7fb !important;
 }
 
 html.dark .text-\[\#333333\],
 html.dark .text-\[\#444444\],
 html.dark .text-\[\#334155\] {
-  color: #c2d4f0 !important;
+  color: #cbd5e1 !important;
 }
 
 html.dark .text-\[\#525252\],
@@ -226,39 +230,39 @@ html.dark .text-\[\#666666\],
 html.dark .text-\[\#777777\],
 html.dark .text-\[\#475569\],
 html.dark .text-\[\#64748B\] {
-  color: #8aa3c7 !important;
+  color: #8b95a7 !important;
 }
 
 html.dark .text-\[\#438D93\] {
-  color: #67d0e4 !important;
+  color: #7dd3fc !important;
 }
 
 /* Hover States */
 html.dark .hover\:bg-\[\#FAF7F2\]:hover,
 html.dark .hover\:bg-\[\#FAF7F2\]\/60:hover,
 html.dark .hover\:bg-\[\#F8FAFC\]:hover {
-  background-color: rgba(30, 58, 102, 0.45) !important;
+  background-color: rgba(56, 189, 248, 0.08) !important;
 }
 
-/* Inputs, Selects & Textareas */
+/* Pure Black Inputs with Soft Bluish Focus Glow */
 html.dark input,
 html.dark select,
 html.dark textarea {
-  background-color: rgba(8, 15, 30, 0.85) !important;
-  color: #eaf2ff !important;
-  border-color: rgba(96, 165, 250, 0.24) !important;
+  background-color: rgba(5, 6, 9, 0.92) !important;
+  color: #f5f7fb !important;
+  border-color: rgba(147, 197, 253, 0.16) !important;
 }
 
 html.dark input:focus,
 html.dark select:focus,
 html.dark textarea:focus {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #647aa0 !important;
+  color: #5b6577 !important;
 }
 
 /* Subtle Semantic Badges in Dark Mode */
