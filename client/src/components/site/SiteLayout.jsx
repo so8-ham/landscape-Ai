@@ -5,6 +5,7 @@ import useAuth from "../../hooks/useAuth.js";
 import { getSiteContent } from "../../services/cmsService.js";
 import { LEGAL_DISCLAIMER } from "../../utils/formatDate.js";
 import ThemeToggle from "../common/ThemeToggle.jsx";
+import InstallAppButton from "../common/InstallAppButton.jsx";
 
 const PRIMARY_LINKS = [
   { to: "/services", label: "Find Services" },
@@ -95,6 +96,7 @@ const SiteLayout = ({ children, content: externalContent }) => {
           {/* Pill Auth Buttons */}
           <div className="hidden items-center gap-2.5 lg:flex">
             <ThemeToggle />
+            <InstallAppButton />
             {isAuthenticated ? (
               <Link
                 to={isAdmin ? "/admin/dashboard" : "/dashboard"}
@@ -174,33 +176,36 @@ const SiteLayout = ({ children, content: externalContent }) => {
                 FAQs
               </NavLink>
             </div>
-            <div className="mt-4 flex gap-2 border-t border-[#ECE6DD] pt-4">
-              {isAuthenticated ? (
-                <Link
-                  to={isAdmin ? "/admin/dashboard" : "/dashboard"}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex-1 rounded-full bg-[#111111] py-2.5 text-center text-xs font-medium text-white"
-                >
-                  Open Workspace
-                </Link>
-              ) : (
-                <>
+            <div className="mt-4 space-y-2 border-t border-[#ECE6DD] pt-4">
+              <InstallAppButton className="w-full text-xs" />
+              <div className="flex gap-2">
+                {isAuthenticated ? (
                   <Link
-                    to="/login"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex-1 rounded-full border border-[#111111]/25 bg-white py-2.5 text-center text-xs font-medium text-[#111111]"
-                  >
-                    Login
-                  </Link>
-                  <Link
-                    to="/register"
+                    to={isAdmin ? "/admin/dashboard" : "/dashboard"}
                     onClick={() => setMenuOpen(false)}
                     className="flex-1 rounded-full bg-[#111111] py-2.5 text-center text-xs font-medium text-white"
                   >
-                    Get Started
+                    Open Workspace
                   </Link>
-                </>
-              )}
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex-1 rounded-full border border-[#111111]/25 bg-white py-2.5 text-center text-xs font-medium text-[#111111]"
+                    >
+                      Login
+                    </Link>
+                    <Link
+                      to="/register"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex-1 rounded-full bg-[#111111] py-2.5 text-center text-xs font-medium text-white"
+                    >
+                      Get Started
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         )}
