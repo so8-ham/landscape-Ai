@@ -9,10 +9,16 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #faf7f2;
-    color: #111111;
+    background-color: #f3f7fb;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -5%, rgba(56, 145, 200, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 92% 8%, rgba(67, 141, 147, 0.15), transparent 55%),
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgba(147, 197, 253, 0.12), transparent 60%);
+    background-attachment: fixed;
+    color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1,
@@ -39,23 +45,77 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ─── Light Mode Soft Bluish Atmospheric Polish ───────────────────────────── */
+html:not(.dark) .bg-\[\#FAF7F2\] {
+  background-color: transparent;
+}
+
+html:not(.dark) header {
+  background-color: rgba(245, 249, 253, 0.82) !important;
+  border-color: rgba(148, 184, 218, 0.35) !important;
+  backdrop-filter: blur(12px);
+}
+
+html:not(.dark) .bg-white.rounded-3xl {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(164, 194, 224, 0.45);
+  box-shadow:
+    0 10px 30px -14px rgba(15, 45, 85, 0.12),
+    0 2px 6px -2px rgba(56, 145, 200, 0.08);
+}
+
+html:not(.dark) .bg-white.rounded-3xl:hover {
+  box-shadow:
+    0 16px 36px -14px rgba(15, 45, 85, 0.16),
+    0 4px 12px -4px rgba(56, 145, 200, 0.12);
+}
+
+html:not(.dark) input:focus,
+html:not(.dark) select:focus,
+html:not(.dark) textarea:focus {
+  border-color: #3b82a6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 166, 0.14);
+}
+
+html:not(.dark) .bg-\[\#111111\] {
+  background: linear-gradient(135deg, #0b1e3b 0%, #163a5f 100%) !important;
+  box-shadow: 0 8px 20px -8px rgba(11, 30, 59, 0.45);
+}
+
+html:not(.dark) .bg-\[\#111111\]:hover {
+  background: linear-gradient(135deg, #102a52 0%, #1c4a75 100%) !important;
+}
+
+html:not(.dark) .text-\[\#438D93\] {
+  color: #256f86 !important;
+}
+
+html:not(.dark) .bg-\[\#EAF4F4\] {
+  background-color: rgba(56, 145, 200, 0.12) !important;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
   body {
-    background-color: #ffffff !important;
+    background: #ffffff !important;
   }
 }
 
-/* ─── Site-wide Dark Mode Theme Overrides ─────────────────────────────────── */
+/* ─── Gloomy Midnight-Blue Dark Mode Theme ────────────────────────────────── */
 html.dark,
 html.dark body {
-  background-color: #0f1115 !important;
-  color: #f4f4f5 !important;
+  background-color: #060b16 !important;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 12% -10%, rgba(37, 99, 235, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 5%, rgba(14, 165, 233, 0.16), transparent 55%),
+    radial-gradient(ellipse 75% 60% at 50% 105%, rgba(30, 58, 138, 0.28), transparent 65%) !important;
+  background-attachment: fixed !important;
+  color: #e6eefc !important;
 }
 
-/* Surfaces */
+/* Translucent App Canvas */
 html.dark .bg-\[\#FAF7F2\],
 html.dark .bg-\[\#FAF7F2\]\/95,
 html.dark .bg-\[\#FAF7F2\]\/70,
@@ -65,12 +125,36 @@ html.dark .bg-\[\#FAF7F2\]\/40,
 html.dark .bg-\[\#FAF7F2\]\/35,
 html.dark .bg-\[\#F7F7F5\],
 html.dark .bg-\[\#F8FAFC\] {
-  background-color: #0f1115 !important;
+  background-color: rgba(11, 20, 38, 0.58) !important;
 }
 
+/* Glass-like Midnight Headers & Sidebars */
+html.dark header {
+  background-color: rgba(8, 15, 30, 0.78) !important;
+  border-color: rgba(96, 165, 250, 0.16) !important;
+  backdrop-filter: blur(14px);
+}
+
+html.dark aside {
+  background-color: rgba(9, 17, 34, 0.92) !important;
+  border-color: rgba(96, 165, 250, 0.14) !important;
+  backdrop-filter: blur(14px);
+}
+
+/* Moody Elevated Surfaces & Cards */
 html.dark .bg-white,
 html.dark .bg-white\/90 {
-  background-color: #171a21 !important;
+  background-color: rgba(13, 24, 46, 0.82) !important;
+  backdrop-filter: blur(10px);
+}
+
+html.dark .bg-white.rounded-3xl,
+html.dark .bg-white.rounded-2xl {
+  border-color: rgba(96, 165, 250, 0.16) !important;
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.65),
+    0 0 28px -12px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(186, 230, 253, 0.08) !important;
 }
 
 html.dark .bg-\[\#F0EAE2\],
@@ -78,31 +162,35 @@ html.dark .bg-\[\#E8E6E1\],
 html.dark .bg-\[\#D9D7D2\],
 html.dark .bg-\[\#DDDAD3\],
 html.dark .bg-\[\#F1F5F9\] {
-  background-color: #202530 !important;
+  background-color: rgba(23, 39, 71, 0.8) !important;
 }
 
 html.dark .bg-\[\#EAF4F4\],
 html.dark .bg-\[\#F0FDFA\] {
-  background-color: #132a2e !important;
+  background-color: rgba(14, 116, 144, 0.2) !important;
 }
 
-/* Primary black pill buttons stay high-contrast in dark mode */
+/* Primary Buttons: Luminous Moody Blue-Teal Gradient */
 html.dark .bg-\[\#111111\] {
-  background-color: #f4f4f5 !important;
-  color: #111111 !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0e7490 100%) !important;
+  color: #f8fafc !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+  box-shadow:
+    0 8px 24px -8px rgba(14, 165, 233, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
 
 html.dark .bg-\[\#111111\] .text-white,
 html.dark .bg-\[\#111111\] span,
 html.dark .bg-\[\#111111\] svg {
-  color: #111111 !important;
+  color: #f8fafc !important;
 }
 
 html.dark .hover\:bg-\[\#2A2A2A\]:hover {
-  background-color: #e4e4e7 !important;
+  background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%) !important;
 }
 
-/* Borders & Dividers */
+/* Hairline Cool-Blue Borders & Dividers */
 html.dark .border-\[\#E6DFD5\],
 html.dark .border-\[\#ECE6DD\],
 html.dark .border-\[\#F0EAE2\],
@@ -110,26 +198,26 @@ html.dark .border-\[\#D8D0C5\],
 html.dark .border-\[\#E5E7EB\],
 html.dark .border-\[\#D1D5DB\],
 html.dark .border-\[\#E5DFD7\] {
-  border-color: #2a303d !important;
+  border-color: rgba(96, 165, 250, 0.18) !important;
 }
 
 html.dark .divide-\[\#F0EAE2\] > :not(:first-child),
 html.dark .divide-\[\#E5E7EB\] > :not(:first-child),
 html.dark .divide-\[\#F1F5F9\] > :not(:first-child) {
-  border-color: #262c38 !important;
+  border-color: rgba(96, 165, 250, 0.12) !important;
 }
 
-/* Text */
+/* High-Contrast Luminous Typography */
 html.dark .text-\[\#111111\],
 html.dark .text-\[\#0F172A\],
 html.dark .text-\[\#222222\] {
-  color: #f4f4f5 !important;
+  color: #eaf2ff !important;
 }
 
 html.dark .text-\[\#333333\],
 html.dark .text-\[\#444444\],
 html.dark .text-\[\#334155\] {
-  color: #d4d4d8 !important;
+  color: #c2d4f0 !important;
 }
 
 html.dark .text-\[\#525252\],
@@ -138,30 +226,48 @@ html.dark .text-\[\#666666\],
 html.dark .text-\[\#777777\],
 html.dark .text-\[\#475569\],
 html.dark .text-\[\#64748B\] {
-  color: #a1a1aa !important;
+  color: #8aa3c7 !important;
 }
 
 html.dark .text-\[\#438D93\] {
-  color: #6bc2c9 !important;
+  color: #67d0e4 !important;
 }
 
 /* Hover States */
 html.dark .hover\:bg-\[\#FAF7F2\]:hover,
 html.dark .hover\:bg-\[\#FAF7F2\]\/60:hover,
 html.dark .hover\:bg-\[\#F8FAFC\]:hover {
-  background-color: #202530 !important;
+  background-color: rgba(30, 58, 102, 0.45) !important;
 }
 
-/* Inputs & Selects */
+/* Inputs, Selects & Textareas */
 html.dark input,
 html.dark select,
 html.dark textarea {
-  background-color: #11141a !important;
-  color: #f4f4f5 !important;
-  border-color: #303746 !important;
+  background-color: rgba(8, 15, 30, 0.85) !important;
+  color: #eaf2ff !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #71717a !important;
+  color: #647aa0 !important;
+}
+
+/* Subtle Semantic Badges in Dark Mode */
+html.dark .bg-\[\#F0FDF4\] {
+  background-color: rgba(21, 128, 61, 0.16) !important;
+}
+html.dark .bg-\[\#FFFBEB\] {
+  background-color: rgba(217, 119, 6, 0.16) !important;
+}
+html.dark .bg-\[\#FEF2F2\] {
+  background-color: rgba(220, 38, 38, 0.16) !important;
 }
