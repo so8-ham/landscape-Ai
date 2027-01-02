@@ -30,6 +30,9 @@ const getTransporter = () => {
       host: cfg.host,
       port: cfg.port,
       secure: cfg.port === 465,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
       auth: {
         user: cfg.user,
         pass: cfg.pass,
@@ -86,13 +89,24 @@ export const sendOtpEmail = async ({ to, subject, heading, otp, expiryMinutes = 
     };
   }
 
-  await mailer.sendMail({
-    from: cfg.from,
-    to,
-    subject,
-    text: textBody,
-    html: htmlBody,
-  });
+  try {
+    await mailer.sendMail({
+      from: cfg.from,
+      to,
+      subject,
+      text: textBody,
+      html: htmlBody,
+    });
+  } catch (err) {
+    console.error(
+      `[EMAIL] SMTP sendMail failed for ${to}: ${err.code || ""} ${err.responseCode || ""} ${err.message}`
+    );
+    const mailError = new Error(
+      `Failed to send OTP email (${err.code || "SMTP_ERROR"}). Check SMTP settings or network connectivity.`
+    );
+    mailError.statusCode = 502;
+    throw mailError;
+  }
 
   return {
     delivered: true,
