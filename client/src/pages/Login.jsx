@@ -7,6 +7,7 @@ import {
   extractFieldErrors,
 } from "../utils/formatDate.js";
 import { InlineSpinner } from "../components/common/Loader.jsx";
+import ThemeToggle from "../components/common/ThemeToggle.jsx";
 
 const Login = () => {
   const { login } = useAuth();
@@ -54,12 +55,15 @@ const Login = () => {
           </span>
         </Link>
 
-        <Link
-          to="/register"
-          className="inline-flex h-10 items-center rounded-full border border-[#111111]/25 bg-white px-5 text-xs font-medium text-[#111111] transition-colors hover:border-[#111111]"
-        >
-          Create Account
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <Link
+            to="/register"
+            className="inline-flex h-10 items-center rounded-full border border-[#111111]/25 bg-white px-5 text-xs font-medium text-[#111111] transition-colors hover:border-[#111111]"
+          >
+            Create Account
+          </Link>
+        </div>
       </header>
 
       <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-4 py-8 sm:px-6 lg:grid-cols-12 lg:py-12">

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import useAuth from "../../hooks/useAuth.js";
 import { adminLogoutApi } from "../../services/adminService.js";
+import ThemeToggle from "../common/ThemeToggle.jsx";
 
 const ADMIN_NAV_GROUPS = [
   {
@@ -242,6 +243,7 @@ const AdminLayout = ({ children }) => {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             <Link
               to="/"
               className="hidden rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#555555] transition-colors hover:border-[#111111] hover:text-[#111111] md:inline-block"

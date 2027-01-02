@@ -4,6 +4,7 @@ import { Menu, ShieldCheck, X } from "lucide-react";
 import useAuth from "../../hooks/useAuth.js";
 import { getSiteContent } from "../../services/cmsService.js";
 import { LEGAL_DISCLAIMER } from "../../utils/formatDate.js";
+import ThemeToggle from "../common/ThemeToggle.jsx";
 
 const PRIMARY_LINKS = [
   { to: "/services", label: "Find Services" },
@@ -93,6 +94,7 @@ const SiteLayout = ({ children, content: externalContent }) => {
 
           {/* Pill Auth Buttons */}
           <div className="hidden items-center gap-2.5 lg:flex">
+            <ThemeToggle />
             {isAuthenticated ? (
               <Link
                 to={isAdmin ? "/admin/dashboard" : "/dashboard"}
@@ -119,14 +121,17 @@ const SiteLayout = ({ children, content: externalContent }) => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8D0C5] bg-white text-[#111111] lg:hidden"
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle className="h-9 w-9" />
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D8D0C5] bg-white text-[#111111]"
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Nav Drawer */}

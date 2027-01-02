@@ -14,6 +14,7 @@ import { changeUserPassword } from "../../services/authService.js";
 import { TOKEN_STORAGE_KEY } from "../../services/api.js";
 import { extractErrorMessage } from "../../utils/formatDate.js";
 import { InlineSpinner } from "./Loader.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const getRouteTitle = (pathname) => {
   if (pathname === "/dashboard") return "Overview";
@@ -134,7 +135,8 @@ const Navbar = ({ onOpenSidebar }) => {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
             <Link
               to="/admin/dashboard"
